@@ -25,34 +25,24 @@ module.exports=async function handler(req,res) {
   const email=clean(body.email,180).toLowerCase();
   const phone=normalizePhone(body.phone);
   const business=clean(body.business,150);
-  const industry=clean(body.industry,90);
-  const operating=clean(body.operating,60);
-  const team=clean(body.team,50);
   const challenge=clean(body.challenge,1200);
-  const contribution=clean(body.contribution,950);
-  const source=clean(body.source,80);
-  const score=clean(body.growthScore,3);
   const consent=body.consent===true||body.consent==='true';
   const noPitch=body.noPitch===true||body.noPitch==='true';
-  if(!name||!emailOk(email)||!phone||!business||!industry||!operating||!team||challenge.length<15||contribution.length<15||!consent||!noPitch) {
+  if(!name||!emailOk(email)||!phone||!business||challenge.length<10||!consent||!noPitch) {
     return res.status(400).json({ok:false,error:'Please complete the required fields and agreements.'});
   }
-  if(score && (!/^\d{1,3}$/.test(score)||Number(score)>100))return res.status(400).json({ok:false,error:'Growth Score must be between 0 and 100.'});
   const fields=[
     ['Founder',name],['Email',email],['Phone / WhatsApp',phone],['Business',business],
-    ['Industry',industry],['Business operating for',operating],['Team size',team],
-    ['One real challenge',challenge],['Experience they can share',contribution],
-    ['Growth Score (optional, self-reported)',score||'Not supplied'],
-    ['How they heard',source||'Not supplied'],['No-pitch commitment','Yes'],
-    ['Consent','Event-specific contact consent only']
+    ['One real business challenge',challenge],['No-pitch commitment','Yes'],
+    ['Consent','Event-specific contact consent only'],['Booking status','Details received; payment pending']
   ];
   const plain=fields.map(([k,v])=>k+': '+v).join('\n\n');
   const rows=fields.map(([k,v])=>'<tr><td style="padding:10px;border-bottom:1px solid #eee;color:#687083;vertical-align:top;width:190px">'+safe(k)+'</td><td style="padding:10px;border-bottom:1px solid #eee;white-space:pre-wrap">'+safe(v)+'</td></tr>').join('');
   try{
     await send(process.env.RESEND_API_KEY,{
       from:FROM,to:[OWNER],reply_to:email,
-      subject:'Sur & Samvad application — '+business+' — '+name,
-      html:'<div style="font-family:Arial,sans-serif;max-width:700px;margin:auto"><div style="background:#0b1d36;color:#e6b75c;padding:24px"><h1 style="margin:0">New founder application</h1><p>Sur & Samvad · Sunday 6 December 2026</p></div><table style="border-collapse:collapse;width:100%">'+rows+'</table><p style="font-size:12px;color:#687083">This is an application, not a confirmed seat. Review personally before sending a payment invitation.</p></div>',
+      subject:'Sur & Samvad registration — '+business+' — '+name,
+      html:'<div style="font-family:Arial,sans-serif;max-width:700px;margin:auto"><div style="background:#0b1d36;color:#e6b75c;padding:24px"><h1 style="margin:0">New founder registration details</h1><p>Sur & Samvad · Sunday 6 December 2026</p></div><table style="border-collapse:collapse;width:100%">'+rows+'</table><p style="font-size:12px;color:#687083">Payment has NOT been verified yet. Match this registration with the Razorpay receipt before considering the seat confirmed.</p></div>',
       text:plain,tags:[{name:'source',value:'sur-samvad-2026'}]
     });
   }catch(e){console.error('Sur & Samvad owner notification failed',e);return res.status(502).json({ok:false,error:'Could not submit your application. Please retry or contact Shikha Solutions.'});}
@@ -60,9 +50,9 @@ module.exports=async function handler(req,res) {
   try{
     await send(process.env.RESEND_API_KEY,{
       from:FROM,to:[email],reply_to:OWNER,
-      subject:'We received your Sur & Samvad application',
-      html:'<div style="font-family:Arial,sans-serif;background:#f7f3ec;padding:24px;color:#172b44"><div style="max-width:620px;margin:auto;background:#fff;padding:30px;border-top:5px solid #b68b51"><h1 style="color:#0b1d36">Thank you, '+safe(name)+'!</h1><p>We have received your application for <strong>Sur & Samvad — The Founders’ Private Table</strong>.</p><p><strong>Sunday, 6 December 2026 · 5:00–8:00 PM · Jaipur.</strong></p><p>We are reviewing applications for 15 curated founder seats. The fixed event price is ₹1,499 per founder. Applying does not confirm a seat or require payment. If selected, we will contact you with the next steps and payment details. The exact venue will be shared privately with selected founders; you may ask about the area before paying.</p><p>While you wait, think about one business challenge you would like practical input on. You may also take the <a href="https://www.shikhasolutions.com/business-health.html">free Business Growth Score</a>, if you wish. It is optional and does not determine eligibility.</p><p><strong>No pitches. No selling. Just meaningful founder conversations.</strong></p><p>Warmly,<br>Aanant Goyal<br>Shikha Solutions</p></div></div>',
-      text:'Hi '+name+',\n\nWe received your application for Sur & Samvad on Sunday, 6 December, 5:00–8:00 PM, Jaipur.\n\nThe event price is ₹1,499 per founder. Applying does not confirm a seat or require payment. We review every application and will reach out if selected. Exact venue details are shared privately with selected founders, and you may ask about the location area before payment.\n\nFree Business Growth Score (optional, not an eligibility requirement): https://www.shikhasolutions.com/business-health.html\n\nNo pitches. No selling.\n\nAanant Goyal | Shikha Solutions',
+      subject:'Sur & Samvad: complete your booking with secure payment',
+      html:'<div style="font-family:Arial,sans-serif;background:#f7f3ec;padding:24px;color:#172b44"><div style="max-width:620px;margin:auto;background:#fff;padding:30px;border-top:5px solid #b68b51"><h1 style="color:#0b1d36">Thank you, '+safe(name)+'!</h1><p>We have received your registration details for <strong>Sur & Samvad — The Founders’ Private Table</strong>.</p><p><strong>Sunday, 6 December 2026 · 5:00–8:00 PM · Jaipur.</strong></p><p><strong>Step 1 of 2 is complete.</strong> Please <a href="https://www.shikhasolutions.com/pay/?item=sur-samvad">continue to secure payment of ₹1,499</a> to book your seat. Your seat is confirmed only after successful payment verification. We have 15 curated seats and will contact you on WhatsApp with event details.</p><p><strong>Venue:</strong> Bagichi, Jaipur. <a href="https://maps.app.goo.gl/4WY8Abrdov7fmYKa8?g_st=ic">Get directions on Google Maps</a>.</p><p>While you wait, think about one business challenge you would like practical input on. You may also take the <a href="https://www.shikhasolutions.com/business-health.html">free Business Growth Score</a>, if you wish. It is optional and does not determine eligibility.</p><p><strong>No pitches. No selling. Just meaningful founder conversations.</strong></p><p>Warmly,<br>Aanant Goyal<br>Shikha Solutions</p></div></div>',
+      text:'Hi '+name+',\n\nWe received your registration details for Sur & Samvad on Sunday, 6 December 2026, 5:00–8:00 PM at Bagichi, Jaipur.\n\nNext: Pay ₹1,499 securely to confirm your seat: https://www.shikhasolutions.com/pay/?item=sur-samvad\n\nYour seat is confirmed only after payment verification. Venue map: https://maps.app.goo.gl/4WY8Abrdov7fmYKa8?g_st=ic\n\nNo pitches. No selling.\n\nAanant Goyal | Shikha Solutions',
       tags:[{name:'source',value:'sur-samvad-ack'}]
     });
   }catch(e){console.error('Sur & Samvad applicant receipt failed',e);confirmationSent=false;}
