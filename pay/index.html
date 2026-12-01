@@ -43,12 +43,12 @@ label.f{display:block;font-weight:600;font-size:.9rem;margin:14px 0 6px;color:va
 </style>
 </head>
 <body>
-<header class="nav"><div class="container nav-inner"><a href="/"><img class="logo" src="/images/shikha-solutions-logo-transparent.webp" alt="Shikha Solutions"></a><a href="/">Back to home</a></div></header>
+<header class="nav"><div class="container nav-inner"><a href="/"><img class="logo" src="/images/ss15-wordmark.svg?v=20261201" alt="Shikha Solutions"></a><a href="/">Back to home</a></div></header>
 
 <main class="pay-wrap" id="payMain">
   <section class="pay-card">
     <h1>Secure payment</h1>
-    <p class="pay-sub">Pay after your discovery call or event invitation. UPI, cards, net banking and wallets accepted.</p>
+    <p class="pay-sub">Secure checkout via Razorpay. UPI, cards, net banking and wallets accepted.</p>
     <form id="payForm" novalidate>
       <h2>1. What are you paying for?</h2>
       <div id="products"><p class="pay-sub">Loading prices…</p></div>
@@ -64,7 +64,7 @@ label.f{display:block;font-weight:600;font-size:.9rem;margin:14px 0 6px;color:va
       <input type="text" id="business" name="business" autocomplete="organization" maxlength="150" required>
       <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
 
-      <label class="agree"><input type="checkbox" id="agree" required> <span>I agree to the <a href="/terms.html" target="_blank">Terms</a> and the <a href="/refund-policy" target="_blank">Refund &amp; Cancellation Policy</a>, and confirm the scope was discussed with Shikha Solutions.</span></label>
+      <label class="agree"><input type="checkbox" id="agree" required> <span>I agree to the <a href="/terms.html" target="_blank">Terms</a> and the <a href="/refund-policy" target="_blank">Refund &amp; Cancellation Policy</a>, and understand the terms of my event booking or service purchase.</span></label>
       <button class="pay-btn" type="submit" id="payBtn">Pay securely</button>
       <div class="msg" id="msg" role="status" aria-live="polite"></div>
     </form>
@@ -93,12 +93,25 @@ label.f{display:block;font-weight:600;font-size:.9rem;margin:14px 0 6px;color:va
 (function(){
   var form=document.getElementById('payForm'),btn=document.getElementById('payBtn'),msg=document.getElementById('msg'),box=document.getElementById('products');
   var products=[],params=new URLSearchParams(location.search),wanted=params.get('item');
+  if(wanted==='sur-samvad'){
+    var intro=document.querySelector('.pay-sub');
+    if(intro)intro.textContent='Step 2 of 2 · Pay ₹1,499 securely to book your seat for Sur & Samvad.';
+    try {
+      var saved=JSON.parse(sessionStorage.getItem('ss-sur-samvad-booking')||'null');
+      if(saved){
+        ['name','email','phone','business'].forEach(function(k){
+          if(typeof saved[k]==='string' && form.elements[k])form.elements[k].value=saved[k];
+        });
+        sessionStorage.removeItem('ss-sur-samvad-booking');
+      }
+    }catch(_){}
+  }
   var inr=function(p){return '₹'+(p/100).toLocaleString('en-IN')};
   function say(t,ok){msg.textContent=t;msg.className='msg '+(ok?'ok':'err')}
   function selected(){var r=form.querySelector('input[name=product]:checked');return r&&products.find(function(p){return p.id===r.value})}
   function summary(){var p=selected();document.getElementById('sumName').textContent=p?p.name:'—';document.getElementById('sumAmt').textContent=p?inr(p.amount):'—';document.getElementById('sumTotal').textContent=p?inr(p.amount):'—';btn.textContent=p?'Pay '+inr(p.amount)+' securely':'Pay securely'}
   function render(){
-    // Sur & Samvad is invitation-only, so it only appears when the invite link (?item=sur-samvad) is used.
+    // Sur & Samvad checkout is opened from the event registration step using (?item=sur-samvad).
     var list=products.filter(function(p){return p.id!=='sur-samvad'||wanted==='sur-samvad'});
     if(wanted==='sur-samvad')list=list.filter(function(p){return p.id==='sur-samvad'});
     box.innerHTML=list.map(function(p,i){var chk=(wanted?p.id===wanted:i===0)?' checked':'';return '<label class="opt"><input type="radio" name="product" value="'+p.id+'"'+chk+'><div><strong>'+p.name+'</strong><span>'+p.description+' · '+p.priceLabel+'</span></div><div class="amt">'+inr(p.amount)+'</div></label>'}).join('');
@@ -127,7 +140,7 @@ label.f{display:block;font-weight:600;font-size:.9rem;margin:14px 0 6px;color:va
             if(!v.ok)throw Error(v.error||'Verification failed');
             document.getElementById('payMain').style.display='none';
             var d=document.getElementById('done');d.style.display='block';
-            document.getElementById('doneText').textContent=o.product.id==='sur-samvad'?'Your Sur & Samvad seat is confirmed. We will WhatsApp you the venue details.':'We will WhatsApp you within one working day to schedule your Day 0 call.';
+            document.getElementById('doneText').textContent=o.product.id==='sur-samvad'?'Your Sur & Samvad payment is confirmed. Venue: Bagichi, Jaipur. We will WhatsApp the joining details.':'We will WhatsApp you within one working day to schedule your Day 0 call.';
             document.getElementById('doneId').textContent='Payment ID: '+resp.razorpay_payment_id;
             try{window.gtag&&gtag('event','purchase',{transaction_id:resp.razorpay_payment_id,value:o.amount/100,currency:'INR',items:[{item_id:o.product.id,item_name:o.product.name}]});window.fbq&&fbq('track','Purchase',{value:o.amount/100,currency:'INR'})}catch(_){}
             window.scrollTo(0,0);
