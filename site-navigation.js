@@ -1,6 +1,8 @@
 // December 2026 navigation: industry pages remain accessible as homepage proof cards.
 (()=>{const nav=document.querySelector('.site-nav .site-menu');if(!nav)return;
-const who=[...nav.querySelectorAll('details.site-dropdown')].find(el=>/Who We Help/i.test(el.querySelector('summary')?.textContent||''));if(who){const link=document.createElement('a');link.href='/#who-we-help';link.textContent="Who We've Helped";who.replaceWith(link)}
+const who=[...nav.querySelectorAll('details.site-dropdown')].find(el=>/Who We Help/i.test(el.querySelector('summary')?.textContent||''));if(who){const link=document.createElement('a');link.href='/#who-we-help';link.textContent="Businesses We Work With";who.replaceWith(link)}
+const whoAnchor=nav.querySelector('a[href="/#who-we-help"]');if(whoAnchor)whoAnchor.textContent='Businesses We Work With';
+if(!nav.querySelector('a[href="/#real-work"]')){const a=document.createElement('a');a.href='/#real-work';a.textContent='Real Work';whoAnchor?whoAnchor.insertAdjacentElement('beforebegin',a):nav.insertBefore(a,nav.firstChild)}
 const work=[...nav.querySelectorAll('details.site-dropdown')].find(el=>/Work With Us/i.test(el.querySelector('summary')?.textContent||''));if(work){const links=work.querySelector('.site-dropdown-links');if(links&&!links.querySelector('a[href="/erp-crm.html"]')){const link=document.createElement('a');link.href='/erp-crm.html';link.textContent='ERP & CRM';const service=links.querySelector('a[href="/services.html"]');service?service.insertAdjacentElement('afterend',link):links.appendChild(link)}}
 })();
 
