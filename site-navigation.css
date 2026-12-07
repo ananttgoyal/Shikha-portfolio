@@ -10,3 +10,11 @@ main [id],main[id]{scroll-margin-top:112px!important}.btn,.editorial-button{min-
 body:has(.site-nav) h1,body:has(.site-nav) h2,body:has(.site-nav) h3,body:has(.site-nav) h4{font-family:var(--ss-sans,Lato,Arial,sans-serif)!important;text-transform:none}
 .services-page h1{font-size:clamp(2rem,3.3vw,2.6rem)!important;max-width:26ch;margin:12px 0 16px}.services-page .section-head{max-width:840px;margin-bottom:24px}.services-page .package-card{padding:24px;border-radius:10px;box-shadow:none}.services-page .package-card#sprint{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:30px}.services-page .package-head h3{margin:10px 0;font-size:21px!important}.services-page .package-card p,.services-page .offer-list{font-size:15px!important;line-height:1.7!important}.services-page .offer-list{margin:12px 0}.services-page .content-plan-panel h4{margin:16px 0 10px}.services-page .package-fit{font-size:13px}.services-page .package-card#sprint .package-fit{margin-top:0}.package-jumps{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 24px}.package-jumps a{font-size:12px;border:1px solid #d8cbb7;border-radius:999px;padding:8px 13px;background:#fff}.package-jumps a:hover{border-color:#79591d}.services-page .footer{padding-bottom:28px}
 @media(max-width:700px){.services-page .package-card#sprint{display:block}.services-page .package-card{padding:20px}.services-page h1{font-size:30px!important}.package-jumps{gap:8px}.package-jumps a{font-size:11px;padding:8px 12px}}
+
+
+/* Resources: community and practical insights first, niche tools last. */
+.site-nav .site-dropdown-links:has(a[href="/sur-samvad.html"]){min-width:292px}
+.site-nav .site-dropdown-links a[href="/sur-samvad.html"]{color:#624713;background:#f8f2e7;font-weight:750}
+.site-nav .site-dropdown-links a[href="/sur-samvad.html"]:hover{background:#efe2c7}
+.site-nav .site-dropdown-links a[href="/coaching-admissions-calculator"]{border-top:1px solid #ebe2d3;border-radius:0;margin-top:4px;padding-top:15px}
+@media(max-width:900px){.site-nav .site-dropdown-links:has(a[href="/sur-samvad.html"]){min-width:0}}
