@@ -41,6 +41,27 @@ body.erp-page{margin:0;background:#fff;color:var(--ink);font-family:Inter,Arial,
 .erp-demo-preview a{color:#174e73;font-weight:700}
 .erp-form .erp-honeypot{position:absolute;left:-10000px;opacity:0}
 @media(max-width:650px){.erp-form-grid,.erp-demo-preview{grid-template-columns:1fr}.erp-form{padding:20px}.erp-demo-preview{padding:18px}}
+
+/* Genuine ERP demo reels: no auto-loading third-party embeds */
+.erp-video-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;max-width:930px}
+.erp-video-card{background:#fff;border:1px solid #dfdfd9;border-radius:16px;overflow:hidden;box-shadow:0 8px 24px rgba(19,33,50,.045)}
+.erp-video-placeholder{position:relative;min-height:355px;background:radial-gradient(circle at 78% 23%,#294965 0%,#142943 43%,#0c1a2f 100%);color:#fff;display:grid;place-items:center;padding:28px;text-align:center}
+.erp-video-placeholder-inner{display:flex;flex-direction:column;align-items:center;gap:11px;max-width:315px}
+.erp-video-eyebrow{font-size:.73rem;letter-spacing:.17em;font-weight:800;color:#efd3a5}
+.erp-video-play-icon{border:1px solid #cfa96a;border-radius:50%;width:72px;height:72px;display:grid;place-items:center;color:#e6c78d;font-size:29px;padding-left:4px;margin:4px auto}
+.erp-video-placeholder strong{color:#fff;font-family:Manrope,Inter,sans-serif;font-size:1.15rem}
+.erp-video-hint{color:#cdd6df;font-size:.87rem}
+.erp-embed-trigger{display:inline-flex;align-items:center;justify-content:center;padding:10px 20px;background:#dfb979;color:#17283c;border:0;border-radius:8px;font:700 .9rem Inter,Arial,sans-serif;cursor:pointer;margin-top:4px;min-height:44px}
+.erp-embed-trigger:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.erp-video-placeholder.is-playing{display:block;background:#fff;padding:0;min-height:0}
+.erp-video-placeholder iframe{display:block;width:100%;height:620px;border:0;background:#fff}
+.erp-video-info{padding:18px 20px 22px}
+.erp-video-info h3{margin:0 0 6px;font-size:1.05rem;color:#102b48}
+.erp-video-info p{margin:0 0 12px;font-size:.88rem;color:#57677b}
+.erp-video-info a,.erp-video-footnote a{color:#165076;font-weight:700;text-underline-offset:3px}
+.erp-video-footnote{margin:20px 0 0;color:#5c697a;font-size:.86rem;max-width:920px}
+@media(max-width:650px){.erp-video-grid{grid-template-columns:1fr;max-width:440px}.erp-video-placeholder{min-height:310px}.erp-video-placeholder iframe{height:560px}}
+
 </style><script src="/site-conversion-events.js?v=20261207" defer></script></head><body class="erp-page">
 <a class="skip-link" href="#main">Skip to content</a><header class="site-nav"><div class="site-nav-inner"><a class="site-brand" href="/" aria-label="Shikha Solutions home"><img src="/images/ss15-wordmark.svg" alt="Shikha Solutions" width="640" height="160"></a><button class="site-menu-toggle" type="button" aria-controls="site-menu" aria-expanded="false" aria-label="Open menu">☰</button><nav class="site-menu" id="site-menu" aria-label="Main navigation"><a href="/#who-we-help">Who We&#39;ve Helped</a><details class="site-dropdown"><summary>Work With Us <span aria-hidden="true">⌄</span></summary><div class="site-dropdown-links"><a href="/#growth-framework">The Shikha Growth Framework</a><a href="/#what-we-do">How We Work</a><a href="/services.html">Services &amp; Monthly Packages</a><a href="/erp-crm.html">ERP &amp; CRM</a><a href="/7-day-growth-sprint">7-Day Growth Sprint</a></div></details><details class="site-dropdown"><summary>Resources <span aria-hidden="true">⌄</span></summary><div class="site-dropdown-links"><a href="/free-tools">Free Tools &amp; Sheets</a><a href="/coaching-growth-score">Coaching Growth Score</a><a href="/coaching-admissions-calculator">Admissions Calculator</a><a href="/founder-insights.html">Articles</a><a href="/videos.html">Videos</a><a href="/pehla-darwaza">Pehla Darwaza Method</a><a href="/sur-samvad.html">Sur &amp; Samvad</a></div></details><a href="/#founder">About Aanant</a><a class="site-score" href="/business-health.html">Business Growth Score</a></nav></div></header>
 <main id="main">
@@ -62,7 +83,43 @@ body.erp-page{margin:0;background:#fff;color:var(--ink);font-family:Inter,Arial,
 <div class="erp-step"><span class="erp-no">05</span><strong>Ongoing support</strong><p>Review usage, resolve gaps and improve workflows.</p></div>
 </div><p class="erp-note" style="margin-top:25px">A detailed project timeline is provided after scoping. Standard timelines will be published once confirmed with the implementation team.</p></div></section>
 <section class="erp-section"><div class="erp-container"><p class="erp-kicker">Who delivers</p><h2>Business understanding + technical implementation.</h2><div class="erp-grid"><article class="erp-card"><h3>Shikha Solutions</h3><p>We work with the founder to understand operating priorities, coordinate requirements, review adoption and keep execution visible.</p></article><article class="erp-card"><h3>Aladinn Digital Solutions</h3><p>Implementation is delivered together with Aladinn Digital Solutions, including agreed technical setup, customization and support.</p></article></div><p class="erp-lead" style="margin-top:22px">Customer-specific outcomes and case studies will be published only with written client permission.</p></div></section>
-<section class="erp-section alt" id="erp-demo"><div class="erp-container"><p class="erp-kicker">See the approach</p><h2>Real workflows. Clear roles. Better visibility.</h2><p class="erp-lead">See our introductory Odoo operations reel while a detailed, client-approved product walkthrough is being prepared. A tailored demo is arranged after understanding your requirements.</p><div class="erp-demo-preview"><div><h3>Odoo &amp; connected operations</h3><p>From enquiry tracking to reporting and everyday team workflows—start by discussing the problem, not a long list of features.</p><p><a href="https://www.instagram.com/share/BAoU715ROl" target="_blank" rel="noopener noreferrer">Watch our Odoo introduction reel ↗</a></p><p style="color:#667285;font-size:.85rem">This introduction is not a live software demonstration or client-results claim.</p></div><img src="/images/crm-or-erp-first-2026-1200x675.png" loading="lazy" width="1200" height="675" alt="Illustrated decision guide for choosing CRM or ERP"></div></div></section>
+<section class="erp-section alt" id="erp-demo" aria-labelledby="erp-demo-title">
+<div class="erp-container">
+  <p class="erp-kicker">Real ERP demonstrations</p>
+  <h2 id="erp-demo-title">Software kaam kaise karta hai? Dekhiye.</h2>
+  <p class="erp-lead">Two real ERP demonstration reels shared by Shikha Solutions. Watch the walkthroughs to get a feel for the software, then tell us which workflow your business needs. These are demonstrations—not promises of a particular business result.</p>
+  <div class="erp-video-grid">
+    <article class="erp-video-card">
+      <div class="erp-video-placeholder" data-reel-id="Df6pF7HuxWZ" data-video-number="1">
+        <div class="erp-video-placeholder-inner">
+          <span class="erp-video-eyebrow">ERP WALKTHROUGH · 01</span>
+          <div class="erp-video-play-icon" aria-hidden="true">▶</div>
+          <strong>Watch ERP Demo 1</strong>
+          <span class="erp-video-hint">Tap to load the original Instagram reel</span>
+          <button class="erp-embed-trigger" type="button" aria-label="Play ERP demonstration 1 on this page">Play video</button>
+        </div>
+      </div>
+      <div class="erp-video-info"><h3>ERP demonstration · Video 1</h3>
+      <p>Original walkthrough video. Use the embedded player or watch directly on Instagram.</p>
+      <a href="https://www.instagram.com/reel/Df6pF7HuxWZ/" target="_blank" rel="noopener noreferrer">Open video 1 on Instagram ↗</a></div>
+    </article>
+    <article class="erp-video-card">
+      <div class="erp-video-placeholder" data-reel-id="DgeZnyrNdkp" data-video-number="2">
+        <div class="erp-video-placeholder-inner">
+          <span class="erp-video-eyebrow">ERP WALKTHROUGH · 02</span>
+          <div class="erp-video-play-icon" aria-hidden="true">▶</div>
+          <strong>Watch ERP Demo 2</strong>
+          <span class="erp-video-hint">Tap to load the original Instagram reel</span>
+          <button class="erp-embed-trigger" type="button" aria-label="Play ERP demonstration 2 on this page">Play video</button>
+        </div>
+      </div>
+      <div class="erp-video-info"><h3>ERP demonstration · Video 2</h3>
+      <p>Second demonstration video. Use the embedded player or watch directly on Instagram.</p>
+      <a href="https://www.instagram.com/reel/DgeZnyrNdkp/" target="_blank" rel="noopener noreferrer">Open video 2 on Instagram ↗</a></div>
+    </article>
+  </div>
+  <p class="erp-video-footnote">The video players load content from Instagram only after you choose Play. If Instagram restricts playback, use the direct Instagram links. To explore your own business process, <a href="#erp-requirements">request a free requirements discussion</a>.</p>
+</div></section>
 <section class="erp-section" id="erp-requirements"><div class="erp-container"><p class="erp-kicker">Free requirements discussion</p><h2>Tell us what needs to work better.</h2><p class="erp-lead">Share the basics. We’ll review whether CRM, ERP, or a simpler process fix is suitable. No obligation, and this is not an instant demo reservation.</p><form class="erp-form" id="erp-lead-form" novalidate><div class="erp-honeypot" aria-hidden="true"><label for="erp-website">Website<input id="erp-website" name="website" autocomplete="off" tabindex="-1"></label></div><div class="erp-form-grid">
 <label for="erp-name">Your name *<input id="erp-name" name="name" autocomplete="name" maxlength="100" required></label>
 <label for="erp-company">Business / company *<input id="erp-company" name="company" maxlength="150" required></label>
@@ -89,4 +146,30 @@ if(!response.ok||!result.ok)throw new Error(result.error||'We could not send thi
 status.dataset.status='success';status.textContent='Thank you! Your requirements were received. We will contact you about the next step.';f.reset();document.dispatchEvent(new CustomEvent('shikha:erp-enquiry-success'));
 }catch(err){status.dataset.status='error';status.textContent=err.message+' Or contact us on WhatsApp.';}finally{button.disabled=false;button.textContent='Send requirements →';}});
 })();
-</script><script src="/site-navigation.js?v=20261207" defer></script></body></html>
+</script>
+<script>
+(function(){
+  document.querySelectorAll('.erp-video-placeholder[data-reel-id]').forEach(function(container){
+    var button=container.querySelector('.erp-embed-trigger');
+    if(!button)return;
+    button.addEventListener('click',function(){
+      var reel=container.getAttribute('data-reel-id');
+      if(!/^[A-Za-z0-9_-]{8,20}$/.test(reel))return;
+      var number=container.getAttribute('data-video-number')||'';
+      var iframe=document.createElement('iframe');
+      iframe.src='https://www.instagram.com/reel/'+reel+'/embed/';
+      iframe.title='ERP demonstration reel '+number+' from Instagram';
+      iframe.loading='lazy';
+      iframe.allow='encrypted-media; picture-in-picture; fullscreen';
+      iframe.setAttribute('allowfullscreen','');
+      iframe.setAttribute('referrerpolicy','strict-origin-when-cross-origin');
+      container.replaceChildren(iframe);
+      container.classList.add('is-playing');
+      if(window.ShikhaTracking&&typeof window.ShikhaTracking.event==='function'){
+        window.ShikhaTracking.event('erp_video_play',{action_name:'erp_demo_'+number});
+      }
+    });
+  });
+})();
+</script>
+<script src="/site-navigation.js?v=20261207" defer></script></body></html>
