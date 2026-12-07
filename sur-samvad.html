@@ -4,7 +4,7 @@
 <link rel="canonical" href="https://www.shikhasolutions.com/sur-samvad.html">
 <meta property="og:type" content="website"><meta property="og:title" content="Sur & Samvad | The Monthly Founders' Table">
 <meta property="og:description" content="Not another networking event. A monthly Jaipur founders' table for honest discussion, real business challenges and practical next steps.">
-<link rel="icon" type="image/svg+xml" href="/ss15-icon.svg">
+<meta property="og:url" content="https://www.shikhasolutions.com/sur-samvad.html"><meta property="og:image" content="https://d2ol7oe51mr4n9.cloudfront.net/user_3JjcEU6RZgoPUjNQB2h6raFPHrz/10b4b103-7ec7-4dfe-8c05-9143a57d3f62.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:alt" content="Founders together at the first Sur & Samvad evening in Jaipur"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Sur & Samvad | The Monthly Jaipur Founders Table"><meta name="twitter:image" content="https://d2ol7oe51mr4n9.cloudfront.net/user_3JjcEU6RZgoPUjNQB2h6raFPHrz/10b4b103-7ec7-4dfe-8c05-9143a57d3f62.jpg"><link rel="icon" type="image/svg+xml" href="/ss15-icon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -75,7 +75,7 @@ footer{background:#0b1728;color:#bfccdb;padding:30px 0;font-size:.9rem}footer .w
  .recap-gallery figure:first-child{grid-column:auto;}
 }
 
-</style></head><body>
+</style><script src="/site-tracking.js?v=20261207" defer></script><script src="/site-conversion-events.js?v=20261207" defer></script></head><body>
 <header class="topbar"><div class="wrap"><a class="brand-logo" href="/" aria-label="Shikha Solutions — Home"><img src="/images/ss15-wordmark.svg" width="205" height="52" alt="Shikha Solutions — Building People. Building Businesses. Creating Impact."></a><nav aria-label="Quick navigation"><a href="/">Home</a><a href="/services.html">Services</a><a href="#notify">Next Table</a></nav></div></header>
 <main>
 <section class="hero"><div class="wrap"><div class="hero-inner"><p class="kicker">By Shikha Solutions · Jaipur · Every first Sunday</p><h1>Sur &amp; Samvad</h1><h2>The Founders' Private Table</h2><p>Business ke liye Samvad. Dil ke liye Sur. Honest conversations around real business challenges—without networking pitches.</p><div class="hero-facts"><span>Next planned table: Sunday, 3 January 2027</span><span>Venue &amp; time to be announced</span></div><div class="actions"><a class="btn" href="#notify">Notify me →</a><a class="btn alt" href="#december-recap">See December 6 recap ↓</a></div></div></div></section>
@@ -106,7 +106,7 @@ const data=Object.fromEntries(new FormData(form).entries());data.consent=documen
 btn.disabled=true;btn.textContent='Submitting…';status.textContent='';status.className='status';
 try{const response=await fetch('/api/sur-samvad-notify',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});
 const result=await response.json().catch(()=>({}));if(!response.ok||!result.ok)throw new Error(result.error||'Unable to submit right now.');
-status.className='status success';status.textContent='Thank you! Your interest is received. We will share the next edition details when confirmed.';form.reset();
+status.className='status success';status.textContent='Thank you! Your interest is received. We will share the next edition details when confirmed.';form.reset();document.dispatchEvent(new CustomEvent('shikha:samvad-notify-success'));
 }catch(error){status.className='status error';status.textContent=error.message+' You may also contact us by WhatsApp.';}finally{btn.disabled=false;btn.textContent='Notify me →';}});
 })();
 </script></body></html>
