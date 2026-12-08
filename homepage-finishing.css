@@ -1,0 +1,102 @@
+/* Finishing pass — Shikha Solutions homepage, 08 Dec 2026 */
+
+/* Keep the round Kosha brand artwork fully visible rather than zooming/cropping it. */
+.home-page .cs-card-figure--kosha{background:#faf6ed;}
+.home-page .cs-card-figure--kosha img{
+  width:100%;height:100%;object-fit:contain;object-position:center;
+  box-sizing:border-box;padding:clamp(10px,1.3vw,18px);
+}
+
+/* Four complete, consistently sized problem cards; no accordion affordances. */
+.home-page .balanced-problems{align-items:stretch}
+.home-page .balanced-problems .problem-card{
+  min-height:218px;display:flex;flex-direction:column;align-items:stretch;
+  background:#f8f5ee;border:1px solid #ded3bf;border-radius:10px;
+  padding:18px;box-shadow:none;min-width:0;
+}
+.home-page .balanced-problems .problem-card-head{display:block;}
+.home-page .balanced-problems .problem-mark{
+  display:flex;align-items:center;justify-content:space-between;
+  color:#9a6c20;margin-bottom:13px;font-size:12px;
+}
+.home-page .balanced-problems .problem-card h3{
+  font:700 16px/1.45 var(--ss-sans,Lato,Arial,sans-serif);
+  color:#1a2e46;margin:0 0 12px;
+}
+.home-page .balanced-problems .problem-card p{
+  color:#536273;font-size:14px;line-height:1.55;margin:0 0 17px;
+}
+.home-page .balanced-problems .problem-card a{
+  font-size:13px;line-height:1.45;font-weight:700;
+  margin-top:auto;display:inline-flex;align-self:flex-start;
+  color:#77571d;text-decoration:underline;text-underline-offset:3px;
+}
+
+/* Recent Work: a single swipeable horizontal strip at every screen width. */
+.home-page .ss-fieldwork-grid{
+  display:flex!important;grid-template-columns:none!important;gap:16px!important;
+  overflow-x:auto;overflow-y:hidden;
+  scroll-snap-type:x mandatory;scroll-padding-inline:2px;
+  overscroll-behavior-inline:contain;-webkit-overflow-scrolling:touch;
+  align-items:stretch;padding:2px 2px 16px;
+  scrollbar-width:thin;scrollbar-color:#c7a55d transparent;
+}
+.home-page .ss-fieldwork-grid .ss-fieldwork-card{
+  flex:0 0 calc((100% - 32px)/3)!important;
+  min-width:0;scroll-snap-align:start;
+  align-self:stretch;
+}
+.home-page .ss-fieldwork-grid .ss-fieldwork-cover{aspect-ratio:480/340;}
+.home-page .ss-fieldwork-cover--pawrent img{
+  display:block;width:100%;height:100%;object-fit:contain;
+  background:#f8f3e8;padding:6px;box-sizing:border-box;
+}
+
+/* Balance the featured reel previews and published articles. */
+.home-page #featured-video-carousel{
+  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:14px;overflow:visible;
+}
+.home-page #featured-video-carousel .video-card{
+  width:auto!important;max-width:none!important;min-width:0!important;
+  flex:auto!important;grid-template-columns:80px minmax(0,1fr);
+}
+.home-page .home-reading-grid{
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr))!important;
+  gap:18px;
+}
+.home-page .home-reading-card{min-width:0;}
+.home-page #featured-video-carousel .video-card:last-child .video-poster img{
+  width:100%;height:100%;object-fit:cover;
+}
+@media(max-width:1050px){
+  .home-page .ss-fieldwork-grid .ss-fieldwork-card{flex-basis:calc((100% - 16px)/2)!important;}
+  .home-page #featured-video-carousel{grid-template-columns:repeat(2,minmax(0,1fr));}
+  .home-page .home-reading-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;}
+}
+@media(max-width:700px){
+  .home-page .balanced-problems{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;}
+  .home-page .balanced-problems .problem-card{padding:13px;min-height:205px;}
+  .home-page .balanced-problems .problem-card h3{font-size:14px;line-height:1.35;}
+  .home-page .balanced-problems .problem-card p{font-size:12px;line-height:1.45;}
+  .home-page .balanced-problems .problem-card a{font-size:12px;}
+  .home-page .ss-fieldwork-grid .ss-fieldwork-card{flex:0 0 min(82%,350px)!important;}
+  .home-page #featured-video-carousel{
+    display:flex;grid-template-columns:none;overflow-x:auto;gap:12px;
+    scroll-snap-type:x mandatory;scroll-padding-inline:2px;
+  }
+  .home-page #featured-video-carousel .video-card{
+    flex:0 0 min(84%,310px)!important;
+    width:min(84%,310px)!important;
+    scroll-snap-align:start;
+  }
+  .home-page .home-reading-grid{grid-template-columns:1fr!important;gap:15px;}
+}
+@media(max-width:375px){
+  .home-page .balanced-problems{grid-template-columns:1fr;}
+  .home-page .balanced-problems .problem-card{min-height:0;}
+}
+@media(prefers-reduced-motion:reduce){
+  .home-page .ss-fieldwork-grid,
+  .home-page #featured-video-carousel{scroll-behavior:auto}
+}
