@@ -74,3 +74,8 @@
 .home-page .cs-homeproof .cs-see-all{display:inline-flex;margin:22px 0 0;color:#152e4a;font-weight:800;text-underline-offset:4px}
 @media(max-width:860px){.cs-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.cs-two{grid-template-columns:1fr}.cs-steps{grid-template-columns:1fr}.cs-header-inner{align-items:start}.cs-nav{gap:12px}.cs-logo{flex:0 1 230px}.cs-metric-row{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.cs-width{width:calc(100% - 28px)}.cs-header-inner{flex-direction:column;gap:12px}.cs-logo{flex-basis:auto}.cs-logo img{max-width:225px}.cs-nav{gap:11px}.cs-nav a{font-size:.78rem}.cs-nav .cs-nav-cta{padding:8px 9px}.cs-hero{padding:40px 0 44px}.cs-main,.cs-section{padding:42px 0}.cs-grid,.cs-metric-row{grid-template-columns:1fr}.cs-card-figure{aspect-ratio:16/9}.cs-section h2{font-size:1.65rem}.home-page .cs-homeproof{padding:39px 0 45px}.home-page .cs-homeproof .cs-card-body{padding:19px}}
+
+/* ERP diagrams should stay fully visible even in narrow, fixed-ratio cards. */
+.cs-card-figure--erp{background:#edf0f2;}
+.cs-card-figure--erp img{width:100%;height:100%;object-fit:contain;object-position:center;box-sizing:border-box;padding:clamp(12px,2.7vw,22px);}
+.cs-image--erp{display:block;width:100%;max-height:360px;object-fit:contain;background:#edf0f2;padding:clamp(12px,2.5vw,22px);box-sizing:border-box;}
