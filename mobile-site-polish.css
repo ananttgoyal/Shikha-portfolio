@@ -47,3 +47,37 @@
   .home-page .mobile-sticky-cta .btn{font-size:.68rem!important;gap:4px;}
   .home-page .hero-actions .whatsapp-cta-btn{font-size:.69rem!important;gap:4px;}
 }
+
+/* Proof belongs near the top, but should not require three full cards of vertical scrolling. */
+.home-page .cs-homeproof .cs-swipe-hint{display:none}
+@media (max-width:700px){
+  .home-page .cs-homeproof{overflow:hidden}
+  .home-page .cs-homeproof .cs-swipe-hint{
+    display:flex;justify-content:flex-end;align-items:center;gap:7px;
+    font-size:.79rem;line-height:1.4;font-weight:700;letter-spacing:.01em;
+    color:#7b5d29;margin:-10px 0 11px;
+  }
+  .home-page .cs-homeproof .cs-swipe-hint span{font-size:1.2rem;line-height:1}
+  .home-page .cs-homeproof .cs-grid{
+    display:flex;grid-template-columns:none;gap:12px;
+    overflow-x:auto;overflow-y:hidden;overscroll-behavior-inline:contain;
+    scroll-snap-type:x mandatory;scroll-padding-inline:2px;
+    -webkit-overflow-scrolling:touch;padding:2px 2px 14px;
+    scrollbar-width:thin;scrollbar-color:#c0a575 transparent;
+  }
+  .home-page .cs-homeproof .cs-card{
+    flex:0 0 min(86%,360px);min-width:0;
+    scroll-snap-align:start;scroll-snap-stop:always;
+  }
+  .home-page .cs-homeproof .cs-card-figure{aspect-ratio:16/9}
+  .home-page .cs-homeproof .cs-card-body{padding:16px 17px}
+  .home-page .cs-homeproof .cs-card p{font-size:.88rem;line-height:1.5}
+  .home-page .cs-homeproof .cs-card strong.cs-number{font-size:1.27rem}
+  .home-page .cs-homeproof .cs-card .cs-card-link{font-size:.89rem}
+  .home-page .cs-homeproof .cs-grid:focus-visible{
+    outline:2px solid #b58b38;outline-offset:3px;border-radius:8px;
+  }
+}
+@media (prefers-reduced-motion:reduce){
+  .home-page .cs-homeproof .cs-grid{scroll-behavior:auto}
+}
