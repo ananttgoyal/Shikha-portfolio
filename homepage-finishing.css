@@ -165,3 +165,31 @@
   .home-page .ss-solution-card p{font-size:.87rem;line-height:1.55;}
   .home-page .problem-score-cta{padding:0 4px;}
 }
+
+/* P1: keep client evidence readable, without oversized proof bands. */
+.home-page .cs-homeproof{padding:clamp(32px,3.5vw,48px) 0 clamp(34px,3.8vw,52px);}
+.home-page .cs-homeproof .cs-card-figure{aspect-ratio:16/9;}
+.home-page .cs-homeproof .cs-card-body{padding:17px 18px 18px;}
+.home-page .cs-homeproof .cs-card h3{margin-bottom:7px;}
+.home-page .cs-homeproof .cs-card p{font-size:.87rem;line-height:1.55;}
+.home-page .cs-homeproof .cs-card .cs-number--text{font-size:.91rem;}
+.home-page .cs-homeproof .cs-feature-note{margin-top:14px;line-height:1.55;}
+.home-page .cs-homeproof .cs-see-all{margin-top:14px;}
+.home-page #testimonials{padding-block:clamp(36px,4vw,54px);}
+.home-page #testimonials .testimonial-card{flex-basis:clamp(265px,29vw,345px);max-width:calc(100% - 24px);}
+.home-page #testimonials .testimonial-next{margin-top:15px;}
+.home-page #founder{background:#f7f3ec;padding-bottom:clamp(19px,2.2vw,34px);}
+.home-page #experience{background:#f7f3ec;padding-top:0;padding-bottom:clamp(28px,3.4vw,48px);}
+.home-page #experience .section-head{margin-bottom:16px;}
+.home-page #experience .proof-summary-grid{gap:16px;margin-bottom:12px;}
+.home-page #experience .proof-summary-grid article{padding:12px 16px;border:1px solid #ded3bf;border-left:3px solid #bb9452;border-radius:8px;background:#fffdfa;}
+.home-page #experience .proof-summary-grid article p{margin-top:4px;}
+.home-page #growth-framework.ss-framework{padding-block:clamp(28px,3.3vw,45px);}
+.home-page #growth-framework.ss-framework ol li{min-height:92px!important;padding:11px 12px!important;}
+.home-page main section[id],.home-page #who-we-help{scroll-margin-top:112px;}
+@media(max-width:700px){
+  .home-page .cs-homeproof .cs-card-body{padding:14px 15px;}
+  .home-page #testimonials .testimonial-card{flex:0 0 min(84%,315px);}
+  .home-page #experience .proof-summary-grid article{min-width:250px;flex-basis:80%;}
+  .home-page main section[id],.home-page #who-we-help{scroll-margin-top:98px;}
+}
