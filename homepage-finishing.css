@@ -124,3 +124,44 @@
   display:block;width:100%;height:100%;object-fit:contain;object-position:center;
   padding:0;box-sizing:border-box;
 }
+
+/* P0 client-first service overview: three easily understood solutions. */
+.home-page .ss-solution-overview{background:#fffdf8;padding-block:clamp(40px,5vw,68px);}
+.home-page .ss-solution-overview .section-head{max-width:820px;}
+.home-page .ss-solution-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;}
+.home-page .ss-solution-card{
+  display:flex;flex-direction:column;min-width:0;gap:10px;padding:clamp(18px,2vw,26px);
+  border:1px solid #ddd1bd;border-radius:12px;background:#f7f3ec;color:#15243a;
+  box-shadow:0 3px 16px rgba(14,31,52,.025);
+}
+.home-page .ss-solution-card .ss-solution-tag{
+  color:#916b2c;text-transform:uppercase;font-size:.72rem;letter-spacing:.075em;font-weight:700;
+}
+.home-page .ss-solution-card h3{
+  margin:0;font:700 clamp(1.15rem,1.6vw,1.38rem)/1.35 var(--ss-sans,Inter,Arial,sans-serif);color:#14233b;
+}
+.home-page .ss-solution-card p{margin:0 0 6px;color:#526175;line-height:1.65;font-size:.92rem;}
+.home-page .ss-solution-card a{
+  margin-top:auto;align-self:flex-start;color:#79551b;font-weight:700;font-size:.88rem;
+  text-decoration:underline;text-underline-offset:4px;line-height:1.5;
+}
+.home-page .ss-solution-card a:focus-visible,.home-page .problem-score-cta a:focus-visible{outline:3px solid #ba8b33;outline-offset:4px;border-radius:2px;}
+.home-page .ss-solution-note{margin:18px 0 0;text-align:center;color:#566374;font-size:.88rem;}
+.home-page .ss-solution-note a{font-weight:700;color:#785720;text-decoration:underline;text-underline-offset:3px;}
+.home-page .problem-score-cta{margin:20px 0 0;text-align:center;font-size:.9rem;color:#4f5b68;}
+.home-page .problem-score-cta a{color:#74531c;font-weight:700;text-decoration:underline;text-underline-offset:3px;}
+.home-page .cs-homeproof .cs-card .cs-number--text{font-size:clamp(.91rem,1.28vw,1.13rem);line-height:1.5;letter-spacing:0;}
+.home-page .cs-homeproof .cs-intro{max-width:850px;}
+@media(max-width:900px){
+  .home-page .ss-solution-grid{grid-template-columns:repeat(2,minmax(0,1fr));}
+  .home-page .ss-solution-card:last-child{grid-column:1/-1;}
+}
+@media(max-width:600px){
+  .home-page .ss-solution-overview{padding-block:37px;}
+  .home-page .ss-solution-grid{grid-template-columns:1fr;gap:11px;}
+  .home-page .ss-solution-card:last-child{grid-column:auto;}
+  .home-page .ss-solution-card{gap:7px;padding:17px;}
+  .home-page .ss-solution-card h3{font-size:1.13rem;}
+  .home-page .ss-solution-card p{font-size:.87rem;line-height:1.55;}
+  .home-page .problem-score-cta{padding:0 4px;}
+}
