@@ -109,19 +109,13 @@
   .home-page #featured-video-carousel{scroll-behavior:auto}
 }
 
-/* Authentic photos in homepage case studies: retain every face, display full originals. */
+/* Original, unretouched Pawbara team photo. CSS-only landscape crop focuses on the people. */
 .home-page .cs-homeproof .cs-card-figure--pawbara-team{
-  position:relative;isolation:isolate;background:#254333;
-}
-.home-page .cs-homeproof .cs-card-figure--pawbara-team::before{
-  content:"";position:absolute;inset:-16px;z-index:0;
-  background:url("https://d2ol7oe51mr4n9.cloudfront.net/user_3HqzRHvCJZbYbVm0SzsW3NNg2p9/b2892e93-1e28-4645-a0bb-55875469349d.jpg") center 54% / cover no-repeat;
-  filter:blur(16px) brightness(.63);
+  background:#254333;overflow:hidden;
 }
 .home-page .cs-homeproof .cs-card-figure--pawbara-team img{
-  position:relative;z-index:1;display:block;
-  width:100%;height:100%;object-fit:contain;object-position:center;
-  padding:0;box-sizing:border-box;
+  display:block;width:100%;height:100%;object-fit:cover;
+  object-position:center 43%;padding:0;box-sizing:border-box;
 }
 .home-page .cs-homeproof .cs-card-figure--alds-meeting{
   background:#f2efe7;
