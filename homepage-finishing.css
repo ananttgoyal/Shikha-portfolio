@@ -53,6 +53,13 @@
   padding:0;box-sizing:border-box;
 }
 
+/* Show ALDS ERP services artwork in full, without the old Odoo-diagram cropping. */
+.home-page .ss-fieldwork-cover--alds-odoo{background:#f4f0ec;}
+.home-page .ss-fieldwork-cover--alds-odoo img{
+  display:block;width:100%;height:100%;object-fit:contain;object-position:center;
+  padding:10px;box-sizing:border-box;
+}
+
 /* Balance the featured reel previews and published articles. */
 .home-page #featured-video-carousel{
   display:grid;grid-template-columns:repeat(4,minmax(0,1fr));
