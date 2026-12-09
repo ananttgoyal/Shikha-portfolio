@@ -81,3 +81,18 @@
 @media (prefers-reduced-motion:reduce){
   .home-page .cs-homeproof .cs-grid{scroll-behavior:auto}
 }
+
+/* P1 mobile: visible swipe affordances and less intrusive sticky actions. */
+@media(max-width:700px){
+  .home-page .mobile-sticky-cta{transition:opacity .18s ease,transform .18s ease;}
+  .home-page .mobile-sticky-cta.is-hidden{
+    opacity:0;pointer-events:none;transform:translateY(125%);
+  }
+  .home-page .cs-homeproof .cs-grid{padding-bottom:14px;}
+  .home-page .testimonial-browse{display:flex;gap:8px;align-items:center;justify-content:space-between;}
+  .home-page .ss-fieldwork-grid{scroll-padding-inline:9px;}
+  .home-page .footer{padding-bottom:calc(42px + env(safe-area-inset-bottom,0px));}
+}
+@media(prefers-reduced-motion:reduce){
+  .home-page .mobile-sticky-cta{transition:none;}
+}
