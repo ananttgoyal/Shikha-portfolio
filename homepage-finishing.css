@@ -193,3 +193,28 @@
   .home-page #experience .proof-summary-grid article{min-width:250px;flex-basis:80%;}
   .home-page main section[id],.home-page #who-we-help{scroll-margin-top:98px;}
 }
+
+/* P2: concise resources preview instead of multiple long video/article sections. */
+.home-page .ss-resource-preview{padding-block:clamp(40px,5vw,65px);background:#f8f5ee;}
+.home-page .ss-resource-anchor{position:relative;display:block;top:-112px;visibility:hidden;}
+.home-page .ss-resource-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;}
+.home-page .ss-resource-card{display:flex;flex-direction:column;min-width:0;background:#fff;border:1px solid #ded4c3;border-radius:11px;overflow:hidden;}
+.home-page .ss-resource-image{display:block;height:auto;aspect-ratio:16/9;background:#1b2940;overflow:hidden;}
+.home-page .ss-resource-image img{display:block;width:100%;height:100%;object-fit:cover;}
+.home-page .ss-resource-card:last-child .ss-resource-image img{object-fit:contain;}
+.home-page .ss-resource-card-body{display:flex;flex:1;flex-direction:column;gap:8px;padding:17px 19px 20px;}
+.home-page .ss-resource-type{color:#906724;text-transform:uppercase;letter-spacing:.055em;font-weight:700;font-size:.68rem;}
+.home-page .ss-resource-card h3{margin:0;font:700 clamp(1.05rem,1.4vw,1.2rem)/1.35 var(--ss-sans,Inter,sans-serif);color:#14233b;}
+.home-page .ss-resource-card p{margin:0 0 8px;font-size:.85rem;line-height:1.55;color:#556273;}
+.home-page .ss-resource-card-body a{align-self:flex-start;margin-top:auto;color:#7d5d25;font-weight:700;font-size:.84rem;text-decoration:underline;text-underline-offset:3px;}
+.home-page .ss-resource-more{display:flex;flex-wrap:wrap;gap:10px 26px;margin-top:23px;}
+.home-page .ss-resource-more a{color:#1a3049;font-size:.9rem;font-weight:700;text-decoration:underline;text-underline-offset:4px;}
+.home-page .ss-resource-preview a:focus-visible{outline:3px solid #b5873a;outline-offset:3px;border-radius:2px;}
+@media(max-width:900px){.home-page .ss-resource-grid{grid-template-columns:repeat(2,minmax(0,1fr));}}
+@media(max-width:600px){
+  .home-page .ss-resource-preview{padding-block:33px;}
+  .home-page .ss-resource-grid{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:3px 3px 15px;scroll-padding-inline:3px;}
+  .home-page .ss-resource-card{flex:0 0 min(84%,330px);scroll-snap-align:start;}
+  .home-page .ss-resource-card-body{padding:15px;}
+  .home-page .ss-resource-more{gap:10px 18px;margin-top:14px;}
+}
