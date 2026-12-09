@@ -156,6 +156,9 @@
     scheduled=false;
     var height=document.documentElement.scrollHeight-window.innerHeight;
     if(height<=0)return;
+    var consented=false;
+    try{consented=localStorage.getItem('shikha-tracking-consent-v2')==='accepted'}catch(e){}
+    if(!consented)return;
     var percent=Math.round((window.scrollY/height)*100);
     milestones.forEach(function(level){
       if(percent>=level&&!reached.has(level)){
