@@ -38,3 +38,67 @@ body.home-page .site-nav .site-brand img {display:block;max-width:100%;height:au
   body.home-page .hero .hero-visual {max-width:205px !important;justify-self:center !important;}
   body.home-page .hero .hero-photo-proof strong {font-size:1.06rem !important;}
 }
+
+/* December 2026: editorial first-screen refresh.
+   Keep a clear English value proposition and a compact, centred copy/photo pairing. */
+@media (min-width:901px){
+  body.home-page .hero{
+    padding:clamp(27px,2.8vw,40px) 0 28px !important;
+  }
+  body.home-page .hero .hero-grid{
+    width:100%;
+    max-width:1120px;
+    margin-inline:auto;
+    grid-template-columns:minmax(0,1.34fr) minmax(290px,.84fr) !important;
+    gap:clamp(26px,3vw,44px) !important;
+    align-items:center;
+    justify-content:center;
+  }
+  body.home-page .hero .hero-content{
+    width:100%;max-width:650px;justify-self:end;
+  }
+  body.home-page .hero .hero-visual{
+    width:100%;
+    max-width:340px !important;
+    justify-self:start !important;
+  }
+  body.home-page .hero h1{
+    max-width:650px;
+    font-size:clamp(2.5rem,3.15vw,3.2rem) !important;
+    line-height:1.12 !important;
+    margin:12px 0 16px !important;
+    text-wrap:balance;
+  }
+  body.home-page .hero .hero-copy{max-width:60ch;}
+}
+@media (min-width:901px) and (max-width:1130px){
+  body.home-page .hero .hero-grid{
+    grid-template-columns:minmax(0,1.35fr) minmax(245px,.85fr) !important;
+    gap:28px !important;
+  }
+  body.home-page .hero h1{font-size:clamp(2.18rem,3.5vw,2.85rem) !important;}
+  body.home-page .hero .hero-visual{max-width:290px !important;}
+}
+@media (max-width:900px){
+  body.home-page .hero .hero-grid{
+    max-width:650px;margin-inline:auto;
+  }
+  body.home-page .hero .hero-visual{
+    width:100%;max-width:280px !important;justify-self:center !important;
+  }
+  body.home-page .hero h1{text-wrap:balance;}
+}
+@media (max-width:520px){
+  body.home-page .hero .hero-grid{max-width:100%;}
+  body.home-page .hero .hero-visual{max-width:225px !important;}
+  body.home-page .hero h1{
+    font-size:clamp(1.92rem,7.2vw,2.24rem) !important;
+    line-height:1.14 !important;
+  }
+  body.home-page .hero .hero-actions .whatsapp-cta-btn{
+    gap:5px;
+  }
+  body.home-page .hero .hero-actions .whatsapp-cta-btn .cta-arrow-icon{
+    display:none;
+  }
+}
