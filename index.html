@@ -44,7 +44,7 @@
 <link rel="stylesheet" href="/ss15-brand.css?v=20261128-visual">
 <link rel="stylesheet" href="/homepage-hero-compact.css?v=20261209-balanced-v2">
 <link rel="stylesheet" href="/case-studies.css?v=20261207">
-<link rel="stylesheet" href="/mobile-site-polish.css?v=20261208-a">
+<link rel="stylesheet" href="/mobile-site-polish.css?v=20261209-client-first-p1">
 <link rel="stylesheet" href="/homepage-finishing.css?v=20261209-client-first-p1">
 <script src="/site-conversion-events.js?v=20261207" defer></script></head>
 <body class="home-page"><a class="skip-link" href="#top">Skip to content</a>
@@ -116,5 +116,16 @@
 <script>
 (()=>{const strip=document.getElementById('testimonial-strip');if(!strip)return;const buttons=[...document.querySelectorAll('[data-testimonial-direction]')];const sync=()=>{buttons.forEach(b=>{b.disabled=Number(b.dataset.testimonialDirection)<0?strip.scrollLeft<=2:strip.scrollLeft+strip.clientWidth>=strip.scrollWidth-2;});};buttons.forEach(b=>b.addEventListener('click',()=>{const card=strip.querySelector('.testimonial-card');strip.scrollBy({left:Number(b.dataset.testimonialDirection)*(card.getBoundingClientRect().width+18),behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});}));strip.addEventListener('scroll',sync,{passive:true});window.addEventListener('resize',sync);sync();})();
 </script>
-<script>document.querySelectorAll(".office-map").forEach(function(panel){panel.addEventListener("toggle",function(){if(!panel.open)return;var frame=panel.querySelector("iframe[data-map-src]");if(frame&&!frame.hasAttribute("src"))frame.src=frame.dataset.mapSrc;});});</script><script src="/mobile-flow-strips.js?v=20261022" defer></script><script src="/single-work-flow.js?v=20261023" defer></script><script src="/site-navigation.js?v=20261209-clear-nav" defer></script><script>document.addEventListener('click',function(e){var a=e.target.closest('[data-business-event]');if(a&&window.ShikhaTracking)window.ShikhaTracking.event(a.dataset.businessEvent,{action_name:'homepage'});});</script></body>
+<script>document.querySelectorAll(".office-map").forEach(function(panel){panel.addEventListener("toggle",function(){if(!panel.open)return;var frame=panel.querySelector("iframe[data-map-src]");if(frame&&!frame.hasAttribute("src"))frame.src=frame.dataset.mapSrc;});});</script><script>
+/* Hide mobile floating CTAs when the full contact area is in view. */
+(function(){
+  var sticky=document.querySelector('.mobile-sticky-cta');
+  var footer=document.getElementById('contact');
+  if(!sticky||!footer||!('IntersectionObserver' in window))return;
+  var watcher=new IntersectionObserver(function(entries){
+    sticky.classList.toggle('is-hidden',entries[0].isIntersecting);
+  },{rootMargin:'0px 0px 50px 0px'});
+  watcher.observe(footer);
+})();
+</script><script src="/mobile-flow-strips.js?v=20261022" defer></script><script src="/single-work-flow.js?v=20261023" defer></script><script src="/site-navigation.js?v=20261209-clear-nav" defer></script><script>document.addEventListener('click',function(e){var a=e.target.closest('[data-business-event]');if(a&&window.ShikhaTracking)window.ShikhaTracking.event(a.dataset.businessEvent,{action_name:'homepage'});});</script></body>
 </html>
