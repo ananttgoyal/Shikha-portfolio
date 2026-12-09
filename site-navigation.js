@@ -1,8 +1,8 @@
 // December 2026 navigation: industry pages remain accessible as homepage proof cards.
 (()=>{const nav=document.querySelector('.site-nav .site-menu');if(!nav)return;
-const who=[...nav.querySelectorAll('details.site-dropdown')].find(el=>/Who We Help/i.test(el.querySelector('summary')?.textContent||''));if(who){const link=document.createElement('a');link.href='/#who-we-help';link.textContent="Businesses We Work With";who.replaceWith(link)}
-const whoAnchor=nav.querySelector('a[href="/#who-we-help"]');if(whoAnchor)whoAnchor.textContent='Businesses We Work With';
-if(!nav.querySelector('a[href="/#real-work"]')){const a=document.createElement('a');a.href='/#real-work';a.textContent='Real Work';whoAnchor?whoAnchor.insertAdjacentElement('beforebegin',a):nav.insertBefore(a,nav.firstChild)}
+const who=[...nav.querySelectorAll('details.site-dropdown')].find(el=>/Who We Help/i.test(el.querySelector('summary')?.textContent||''));if(who){const link=document.createElement('a');link.href='/#who-we-help';link.textContent="Industries";who.replaceWith(link)}
+const whoAnchor=nav.querySelector('a[href="/#who-we-help"]');if(whoAnchor)whoAnchor.textContent='Industries';
+if(!nav.querySelector('a[href="/#real-work"]')){const a=document.createElement('a');a.href='/#real-work';a.textContent='Case Studies';whoAnchor?whoAnchor.insertAdjacentElement('beforebegin',a):nav.insertBefore(a,nav.firstChild)}
 const work=[...nav.querySelectorAll('details.site-dropdown')].find(el=>/Work With Us/i.test(el.querySelector('summary')?.textContent||''));if(work){const links=work.querySelector('.site-dropdown-links');if(links&&!links.querySelector('a[href="/erp-crm.html"]')){const link=document.createElement('a');link.href='/erp-crm.html';link.textContent='ERP & CRM';const service=links.querySelector('a[href="/services.html"]');service?service.insertAdjacentElement('afterend',link):links.appendChild(link)}}
 })();
 
@@ -30,4 +30,33 @@ const work=[...nav.querySelectorAll('details.site-dropdown')].find(el=>/Work Wit
     const anchor=[...links.querySelectorAll('a[href]')].find(a=>a.getAttribute('href')===href);
     if(anchor){anchor.textContent=label;links.appendChild(anchor);}
   });
+})();
+
+
+/* Consistent, short navigation across the homepage and legacy industry/service pages. */
+(()=>{
+  const menu=document.querySelector('.site-nav .site-menu');
+  if(!menu)return;
+  const labels=[
+    ['/#real-work','Case Studies'],
+    ['/#who-we-help','Industries'],
+    ['/#founder','About'],
+    ['/business-health.html','Free Growth Score']
+  ];
+  for(const [href,label] of labels){
+    const a=[...menu.querySelectorAll('a[href]')].find(link=>link.getAttribute('href')===href);
+    if(a){
+      a.textContent=label;
+      if(href==='/business-health.html')a.setAttribute('aria-label','Free Business Growth Score');
+    }
+  }
+  const services=[...menu.querySelectorAll('details.site-dropdown')].find(d=>
+    d.querySelector('a[href="/services.html"]')||
+    /^(?:Work With Us|Services)/i.test(d.querySelector('summary')?.textContent?.trim()||'')
+  );
+  const summary=services?.querySelector('summary');
+  if(summary){
+    const firstText=[...summary.childNodes].find(n=>n.nodeType===3);
+    if(firstText)firstText.textContent='Services ';
+  }
 })();
