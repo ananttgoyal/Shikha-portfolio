@@ -1,0 +1,220 @@
+/* Shikha Solutions — premium editorial system + intentional motion
+   Phases 1 & 2, 10 Dec 2026. Loaded LAST on homepage to resolve older cascade
+   overlaps without changing actual photos, offers or links. */
+body.home-page{
+  --ss-ex-navy:#101d32;
+  --ss-ex-ink:#1b3049;
+  --ss-ex-gold:#b68c46;
+  --ss-ex-gold-deep:#806027;
+  --ss-ex-cream:#f7f3ea;
+  --ss-ex-paper:#fffdf9;
+  --ss-ex-slate:#57677a;
+  --ss-ex-line:#ddd2bf;
+  --ss-ex-shadow:0 8px 24px rgba(13,30,51,.055);
+  --ss-ex-shadow-hover:0 16px 34px rgba(13,30,51,.11);
+  --ss-ex-radius:13px;
+}
+/* PHASE 1 — consistent type, scale, rhythm and sectional hierarchy. */
+body.home-page :is(#problems,#solutions,#what-we-do,#testimonials,.audience-section,#crm-erp-home,#faq,#videos){
+  padding-block:clamp(43px,5.2vw,72px);
+}
+body.home-page :is(.cs-homeproof,.ss-fieldwork){
+  padding-block:clamp(43px,5.2vw,72px);
+}
+body.home-page :is(#problems,#real-work,#testimonials,#crm-erp-home,#faq){background-color:#fffefb;}
+body.home-page :is(#solutions,#what-we-do,.audience-section,#videos){background-color:var(--ss-ex-cream);}
+body.home-page :is(#problems,#solutions,#what-we-do,#testimonials,#crm-erp-home,#faq,#videos) .section-head{
+  max-width:850px;
+  margin-bottom:clamp(20px,2.7vw,32px);
+}
+body.home-page :is(#problems,#solutions,#what-we-do,#testimonials,.audience-section,#crm-erp-home,#faq,#videos) h2,
+body.home-page #real-work h2{
+  font-size:clamp(1.95rem,3.05vw,2.7rem);
+  line-height:1.14;
+  letter-spacing:-.025em;
+  text-wrap:balance;
+}
+body.home-page :is(#problems,#solutions,#what-we-do,#testimonials,.audience-section,#crm-erp-home,#faq,#videos) .section-intro,
+body.home-page #real-work .cs-intro{
+  max-width:68ch;
+  font-size:clamp(.92rem,1.1vw,1rem);
+  line-height:1.65;
+  color:var(--ss-ex-slate);
+}
+body.home-page :is(#problems,#solutions,#what-we-do,#testimonials,.audience-section,#crm-erp-home,#faq,#videos) .kicker,
+body.home-page #real-work .cs-kicker{
+  font-size:.72rem;
+  font-weight:750;
+  text-transform:uppercase;
+  letter-spacing:.11em;
+  color:var(--ss-ex-gold-deep);
+}
+body.home-page .hero{
+  background:radial-gradient(ellipse 56% 72% at 100% 14%,rgba(214,194,150,.15),transparent 75%),#f6f1e7;
+}
+body.home-page .hero .hero-content{min-width:0;}
+body.home-page .hero h1{letter-spacing:-.028em;text-wrap:balance;}
+body.home-page .hero .hero-actions .btn{
+  border-radius:8px;
+  min-height:45px;
+}
+body.home-page .hero .hero-photo-frame{border-radius:12px;overflow:hidden;}
+/* One consistent card language; no forced row heights or mobile columns. */
+body.home-page #problems .problem-card,
+body.home-page #solutions .ss-solution-card,
+body.home-page #real-work .cs-card,
+body.home-page #what-we-do .single-work-card,
+body.home-page #testimonials .testimonial-card,
+body.home-page #videos .ss-resource-card{
+  border:1px solid var(--ss-ex-line);
+  border-radius:var(--ss-ex-radius);
+  box-shadow:var(--ss-ex-shadow);
+}
+body.home-page #problems .problem-card{
+  background:var(--ss-ex-paper);
+}
+body.home-page #solutions .ss-solution-card{background:#fffdfa;}
+body.home-page #real-work .cs-card{background:#fff;}
+body.home-page #testimonials .testimonial-card{background:#fffdfa;}
+body.home-page #videos .ss-resource-card{background:#fff;}
+body.home-page #real-work .cs-card-figure{aspect-ratio:16/9;overflow:hidden;}
+body.home-page #real-work .cs-card-figure img{
+  display:block;max-width:100%;
+}
+body.home-page #real-work .cs-card-body{display:flex;flex-direction:column;gap:2px;}
+body.home-page #real-work .cs-card-link{margin-top:auto;min-height:36px;display:inline-flex;align-items:center;}
+body.home-page #solutions .ss-solution-card a{min-height:36px;display:inline-flex;align-items:center;}
+body.home-page :is(#problems,#solutions,#real-work,#what-we-do,#testimonials,#crm-erp-home,#faq,#videos) a:focus-visible,
+body.home-page #growth-framework a:focus-visible,
+body.home-page #fieldwork-reels a:focus-visible{
+  outline:3px solid var(--ss-ex-gold);
+  outline-offset:4px;
+}
+/* Maintain balanced white/cream chapter transitions and a compact methodology. */
+body.home-page #growth-framework{
+  padding-block:clamp(38px,4.8vw,64px);
+}
+body.home-page #growth-framework .ss-framework-intro{
+  max-width:68ch;
+  line-height:1.65;
+}
+body.home-page #growth-framework .ss-framework-inner{max-width:1190px;}
+body.home-page #growth-framework ol{gap:9px;}
+body.home-page #growth-framework li{border-radius:6px 6px 1px 1px;}
+/* A light progress track signals the six framework steps as the user scrolls. */
+body.home-page #growth-framework .ss-method-progress{
+  height:4px;
+  width:100%;
+  border-radius:99px;
+  background:rgba(244,233,210,.24);
+  overflow:hidden;
+  margin:0 0 19px;
+}
+body.home-page #growth-framework .ss-method-progress-fill{
+  display:block;
+  width:100%;
+  height:100%;
+  transform-origin:left center;
+  background:linear-gradient(90deg,#b58840,#f4d69c);
+  border-radius:inherit;
+}
+body.home-page.ss-motion-enabled #growth-framework .ss-method-progress-fill{transform:scaleX(0);}
+body.home-page #growth-framework li.ss-is-current:not(:last-child){
+  border-top-color:#f1cd88;
+  background:#30415d;
+  box-shadow:0 0 0 1px rgba(241,205,136,.4) inset;
+}
+body.home-page #growth-framework li.ss-is-current .ss-step-name{color:#fff6df;}
+body.home-page #growth-framework li.ss-is-current:last-child .ss-step-name{color:#142039;}
+/* Preserve existing mobile swipe experiences. */
+body.home-page :is(.cs-grid,.testimonial-grid,.ss-fieldwork-grid,.ss-resource-grid,.single-work-flow){
+  overscroll-behavior-inline:contain;
+}
+body.home-page .ss-fieldwork{background:#101b30;}
+body.home-page .ss-fieldwork-card{border-radius:var(--ss-ex-radius);overflow:hidden;}
+body.home-page #videos .ss-resource-image{overflow:hidden;}
+/* PHASE 2 — motion only where it communicates hierarchy and progress. */
+@keyframes ssEditorialArrive{
+  from{opacity:0;transform:translate3d(0,11px,0);}
+  to{opacity:1;transform:translate3d(0,0,0);}
+}
+@media(hover:hover) and (pointer:fine){
+  body.home-page :is(#problems .problem-card,#solutions .ss-solution-card,#real-work .cs-card,#what-we-do .single-work-card,#testimonials .testimonial-card,#videos .ss-resource-card){
+    transition:transform .19s ease,box-shadow .19s ease,border-color .19s ease;
+  }
+  body.home-page :is(#problems .problem-card,#solutions .ss-solution-card,#real-work .cs-card,#what-we-do .single-work-card,#testimonials .testimonial-card,#videos .ss-resource-card):hover{
+    transform:translate3d(0,-3px,0);
+    box-shadow:var(--ss-ex-shadow-hover);
+    border-color:#c2a16b;
+  }
+  body.home-page :is(#problems .problem-card,#solutions .ss-solution-card) a,
+  body.home-page #real-work .cs-card-link{
+    transition:color .19s ease;
+  }
+  body.home-page :is(#problems .problem-card,#solutions .ss-solution-card) a:hover,
+  body.home-page #real-work .cs-card-link:hover{color:#3e2d12;}
+}
+@media(prefers-reduced-motion:no-preference){
+  body.home-page.ss-hero-ready .hero :is(.eyebrow,h1,.hero-copy,.hero-actions,.hero-first-step,.hero-visual){
+    animation:ssEditorialArrive .42s both cubic-bezier(.2,.75,.25,1);
+  }
+  body.home-page.ss-hero-ready .hero h1{animation-delay:.055s;}
+  body.home-page.ss-hero-ready .hero .hero-copy{animation-delay:.105s;}
+  body.home-page.ss-hero-ready .hero .hero-actions{animation-delay:.155s;}
+  body.home-page.ss-hero-ready .hero .hero-first-step{animation-delay:.2s;}
+  body.home-page.ss-hero-ready .hero .hero-visual{animation-delay:.1s;}
+  body.home-page.ss-motion-enabled .ss-reveal-item{
+    opacity:0;
+    transform:translate3d(0,13px,0);
+    transition:opacity .44s ease,transform .44s cubic-bezier(.22,.75,.25,1);
+    transition-delay:var(--ss-motion-delay,0ms);
+  }
+  body.home-page.ss-motion-enabled .ss-reveal-item.ss-inview{
+    opacity:1;
+    transform:translate3d(0,0,0);
+  }
+  body.home-page.ss-motion-enabled #growth-framework .ss-method-progress-fill{
+    transition:transform .18s linear;
+  }
+}
+@media(max-width:900px){
+  body.home-page :is(#problems,#solutions,#what-we-do,#testimonials,.audience-section,#crm-erp-home,#faq,#videos,.cs-homeproof,.ss-fieldwork){
+    padding-block:clamp(36px,6vw,51px);
+  }
+  body.home-page :is(#problems,#solutions,#what-we-do,#testimonials,.audience-section,#crm-erp-home,#faq,#videos) h2,
+  body.home-page #real-work h2{
+    font-size:clamp(1.75rem,4.4vw,2.3rem);
+  }
+}
+@media(max-width:600px){
+  body.home-page :is(#problems,#solutions,#what-we-do,#testimonials,.audience-section,#crm-erp-home,#faq,#videos,.cs-homeproof,.ss-fieldwork){
+    padding-block:36px;
+  }
+  body.home-page :is(#problems,#solutions,#what-we-do,#testimonials,.audience-section,#crm-erp-home,#faq,#videos) h2,
+  body.home-page #real-work h2{
+    font-size:clamp(1.68rem,6.4vw,2rem);
+    line-height:1.16;
+  }
+  body.home-page :is(#problems,#solutions,#what-we-do,#testimonials,.audience-section,#crm-erp-home,#faq,#videos) .section-intro,
+  body.home-page #real-work .cs-intro{
+    font-size:.91rem;
+    line-height:1.6;
+  }
+  body.home-page #real-work .cs-card-body{padding:15px 16px;}
+  body.home-page #growth-framework{padding-block:36px;}
+  body.home-page #growth-framework .ss-method-progress{margin-bottom:14px;}
+  body.home-page #growth-framework ol{gap:7px;}
+  /* Critical: do NOT override the fixed full-width stacked mobile problem layout. */
+}
+@media(prefers-reduced-motion:reduce){
+  body.home-page *,
+  body.home-page *::before,
+  body.home-page *::after{
+    scroll-behavior:auto!important;
+    animation-duration:0.01ms!important;
+    animation-iteration-count:1!important;
+    transition-duration:0.01ms!important;
+  }
+  body.home-page #growth-framework .ss-method-progress-fill{transform:scaleX(1)!important;}
+  body.home-page .ss-reveal-item{opacity:1!important;transform:none!important;}
+}
