@@ -49,6 +49,15 @@
     });
     body.classList.add("ss-motion-enabled");
 
+    /* Keyboard navigation must never leave an animated card invisible. */
+    document.addEventListener("focusin",function(event){
+      var card=event.target.closest&&event.target.closest(".ss-reveal-item");
+      if(card){
+        card.classList.add("ss-inview");
+        observer.unobserve(card);
+      }
+    });
+
     /* Sequential progress through six EXISTING growth framework steps.
        Purely decorative: does not hide content or change the actual model. */
     var framework=document.getElementById("growth-framework");
