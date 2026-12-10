@@ -91,13 +91,19 @@
       ticking=false;
       var rect=framework.getBoundingClientRect();
       var vh=window.innerHeight||1;
-      if(rect.top>vh||rect.bottom<0)return;
+      if(rect.top>vh||rect.bottom<0){
+        framework.removeAttribute("data-ss-manual-selection");
+        return;
+      }
       var denominator=vh*.72+rect.height*.65;
       var ratio=Math.max(0,Math.min(1,(vh*.72-rect.top)/Math.max(denominator,1)));
       progress.style.transform="scaleX("+ratio.toFixed(3)+")";
       var current=Math.min(steps.length-1,Math.floor(ratio*steps.length));
       if(current!==lastIndex){
-        steps.forEach(function(step,index){step.classList.toggle("ss-is-current",index===current);});
+        if(!framework.hasAttribute("data-ss-manual-selection")){
+          steps.forEach(function(step,index){step.classList.toggle("ss-is-current",index===current);});
+          framework.dispatchEvent(new CustomEvent("ss:step-auto",{detail:{index:current}}));
+        }
         lastIndex=current;
       }
     }
