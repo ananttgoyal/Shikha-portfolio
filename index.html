@@ -52,7 +52,64 @@
 <link rel="stylesheet" href="/site-showcase.css?v=20261210-caseframework-1">
 <link rel="stylesheet" href="/homepage-problems-polish.css?v=20261210-p2">
 <link rel="stylesheet" href="/homepage-solution-bridge.css?v=20261210-four-card-rail">
-<script src="/site-conversion-events.js?v=20261207" defer></script></head>
+<script src="/site-conversion-events.js?v=20261207" defer></script>
+<!-- Critical layout: four compact problems on desktop, swipe rail on small screens -->
+<style>
+/* Placed after all external CSS to prevent older theme rules overriding this section. */
+body.home-page #problems .balanced-problems{
+ display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;
+ gap:12px!important;align-items:stretch!important;overflow:visible!important;
+}
+body.home-page #problems .balanced-problems>.problem-card{
+ box-sizing:border-box!important;min-width:0!important;min-height:0!important;
+ display:flex!important;flex-direction:column!important;padding:17px 15px!important;
+ border-radius:10px!important;
+}
+body.home-page #problems .balanced-problems>.problem-card .problem-card-head{
+ display:flex!important;flex-direction:column!important;align-items:flex-start!important;
+ gap:9px!important;margin:0 0 10px!important;
+}
+body.home-page #problems .balanced-problems>.problem-card .problem-mark{
+ flex:0 0 38px!important;width:38px!important;height:38px!important;
+ margin:0!important;justify-content:center!important;
+}
+body.home-page #problems .balanced-problems>.problem-card h3{
+ font-size:clamp(1rem,1.17vw,1.18rem)!important;line-height:1.32!important;
+ margin:0!important;
+}
+body.home-page #problems .balanced-problems>.problem-card p{
+ font-size:.83rem!important;line-height:1.5!important;margin:0 0 12px!important;
+}
+body.home-page #problems .balanced-problems>.problem-card>a:not(.ss-problem-solution){
+ font-size:.76rem!important;line-height:1.4!important;
+ margin-top:auto!important;min-height:34px!important;
+}
+body.home-page #problems .balanced-problems>.problem-card .ss-problem-solution{
+ font-size:.75rem!important;min-height:31px!important;margin-top:3px!important;
+}
+@media(max-width:1000px){
+ body.home-page #problems .balanced-problems{
+  display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;
+  grid-template-columns:none!important;gap:12px!important;
+  overflow-x:auto!important;overflow-y:hidden!important;
+  scroll-snap-type:x mandatory!important;
+  overscroll-behavior-inline:contain;-webkit-overflow-scrolling:touch;
+  padding:2px 4px 14px!important;
+ }
+ body.home-page #problems .balanced-problems>.problem-card{
+  flex:0 0 clamp(240px,39vw,310px)!important;
+  width:clamp(240px,39vw,310px)!important;
+  max-width:none!important;scroll-snap-align:start!important;
+ }
+ body.home-page #problems .ss-problems-swipe-hint{display:block!important;}
+}
+@media(max-width:600px){
+ body.home-page #problems .balanced-problems>.problem-card{
+  flex:0 0 min(80vw,292px)!important;width:min(80vw,292px)!important;
+ }
+}
+</style>
+</head>
 <body class="home-page"><a class="skip-link" href="#top">Skip to content</a><div class="ss-page-progress" aria-hidden="true"><span></span></div>
 <header class="site-nav"><div class="site-nav-inner"><a class="site-brand" href="/" aria-label="Shikha Solutions home"><img src="/images/ss15-wordmark.svg" alt="Shikha Solutions" width="640" height="160"></a><button class="site-menu-toggle" type="button" aria-controls="site-menu" aria-expanded="false" aria-label="Open menu">☰</button><nav class="site-menu" id="site-menu" aria-label="Main navigation"><a href="/#real-work">Case Studies</a><a href="/#who-we-help">Industries</a><details class="site-dropdown"><summary>Services <span aria-hidden="true">⌄</span></summary><div class="site-dropdown-links"><a href="/#growth-framework">The Shikha Growth Framework</a><a href="/#what-we-do">How We Work</a><a href="/services.html">Services &amp; Offers</a><a href="/erp-crm.html">ERP &amp; CRM</a><a href="/7-day-growth-sprint">7-Day Growth Sprint</a></div></details><details class="site-dropdown"><summary>Resources <span aria-hidden="true">⌄</span></summary><div class="site-dropdown-links"><a href="/sur-samvad.html">Sur &amp; Samvad · Monthly Founders Table</a><a href="/founder-insights.html">Articles &amp; Insights</a><a href="/free-tools">Free Tools &amp; Sheets</a><a href="/videos.html">Videos &amp; Meri Kahani</a><a href="/coaching-admissions-calculator">Admissions Calculator</a><a href="/coaching-growth-score">Coaching Growth Score</a><a href="/pehla-darwaza">Pehla Darwaza Method</a></div></details><a href="/#founder">About</a><a class="site-score" href="/business-health.html" aria-label="Free Business Growth Score">Free Growth Score</a></nav></div></header>
 <main id="top"><section class="hero"><div class="container"><div class="hero-grid"><div class="hero-content"><span class="eyebrow"><span lang="hi-Latn">Business Badhao</span> · Growth &amp; Execution</span><h1 lang="en"><span>Grow your business.</span><span class="gold">Without everything depending on you.</span></h1><p class="hero-copy">We help founders improve sales, team accountability and operations—and implement CRM/ERP systems their people actually use.</p><div class="hero-actions"><a class="btn btn-primary whatsapp-cta-btn" href="https://wa.me/917758859995?text=GROW" target="_blank" rel="noopener noreferrer" data-business-event="whatsapp_click"><svg class="ui-icon whatsapp-cta-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a9 9 0 0 1-13.3 8L3 21l1.5-4.7A9 9 0 1 1 21 11.5Z"/><path d="m8 7 2 3-1 1c1 2 2 3 4 4l1-1 3 2c-1 3-4 2-7-1S5 8 8 7Z"/></svg><span>Talk on WhatsApp</span><svg class="cta-arrow-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a><a class="btn btn-outline" href="/business-health.html" data-business-event="test_start">Free Growth Score →</a></div><p class="hero-first-step">11+ years of hands-on experience · Free Growth Score takes about 3 minutes</p><ul class="ss-hero-focus" aria-label="Our focus"><li>Sales execution</li><li>Team accountability</li><li>Practical systems</li></ul><a class="ss-hero-scroll-cue" href="#problems">Explore business challenges <span class="ss-scroll-glyph" aria-hidden="true">↓</span></a></div><div class="hero-visual"><a class="hero-photo-frame" href="#founder" aria-label="Meet Aanant Goyal — read about the founder"><img class="hero-photo" src="/images/aanant-office-hero.webp" alt="Aanant Goyal, founder of Shikha Solutions — Business Growth and Execution" width="1000" height="1250" fetchpriority="high"><span class="hero-photo-proof"><strong>Aanant Goyal</strong><small>Founder | Business Growth &amp; Execution</small></span></a></div></div></div></section>
