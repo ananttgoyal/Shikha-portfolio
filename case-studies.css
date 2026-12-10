@@ -97,3 +97,15 @@
 .cs-video-poster:focus-visible{outline:3px solid #d2a45c;outline-offset:4px;}
 @media(max-width:600px){.cs-video-play{width:52px;height:52px;}
 .cs-video-play--label{width:auto;height:40px;}}
+
+/* Kosha House: linked original short-form media, not third-party autoplay embeds. */
+.cs-reel-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:24px 0 12px}
+.cs-reel-card{display:flex;flex-direction:column;min-width:0;padding:22px;
+ border:1px solid #e1d5c2;border-top:3px solid #b18a4f;border-radius:11px;
+ background:#fffdfa;box-shadow:0 5px 22px rgba(22,38,58,.05)}
+.cs-reel-type{color:#8c6932;font-weight:800;font-size:.72rem;letter-spacing:.09em;text-transform:uppercase}
+.cs-reel-card h3{font-size:1.19rem;color:#192e43;margin:13px 0 7px}
+.cs-reel-card p{color:#526174;font-size:.9rem;line-height:1.6;margin:0 0 20px}
+.cs-reel-card a{margin-top:auto;color:#79551b;font-size:.88rem;font-weight:800;text-underline-offset:4px;min-height:40px;display:inline-flex;align-items:center}
+.cs-reel-card a:focus-visible{outline:3px solid #c8a25c;outline-offset:3px}
+@media(max-width:800px){.cs-reel-grid{grid-template-columns:1fr;gap:12px}.cs-reel-card{padding:18px}}
