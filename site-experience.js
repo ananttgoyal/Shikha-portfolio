@@ -5,6 +5,26 @@
   function run(){
     var body=document.body;
     if(!body||!body.classList.contains("home-page"))return;
+
+    /* Visible page-position progress. No tracking, dependencies or scroll hijacking. */
+    var pageProgress=document.querySelector(".ss-page-progress > span");
+    if(pageProgress){
+      var progressQueued=false;
+      function updatePageProgress(){
+        progressQueued=false;
+        var scrollable=document.documentElement.scrollHeight-window.innerHeight;
+        var ratio=scrollable>0?Math.min(1,Math.max(0,window.scrollY/scrollable)):0;
+        pageProgress.style.transform="scaleX("+ratio.toFixed(4)+")";
+      }
+      function requestPageProgress(){
+        if(progressQueued)return;
+        progressQueued=true;
+        window.requestAnimationFrame(updatePageProgress);
+      }
+      window.addEventListener("scroll",requestPageProgress,{passive:true});
+      window.addEventListener("resize",requestPageProgress,{passive:true});
+      updatePageProgress();
+    }
     var prefersReduced=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if(prefersReduced)return;
 
