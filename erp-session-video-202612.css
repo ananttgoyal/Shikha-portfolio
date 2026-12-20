@@ -1,0 +1,14 @@
+/* ERP training session reel • 11 Dec 2026 • source video hosted via user-approved media storage */
+.ss-erp-session{padding:clamp(28px,5vw,58px) 20px;background:#0d2236;color:#f5f1e9;scroll-margin-top:85px}
+.ss-erp-session .ss-erp-session-inner{display:grid;grid-template-columns:minmax(0,1fr) minmax(240px,340px);gap:clamp(26px,5vw,70px);align-items:center;max-width:1110px;margin:auto}
+.ss-erp-session .ss-erp-session-kicker{font-size:.75rem;color:#e5bd76;font-weight:800;letter-spacing:.13em;text-transform:uppercase;margin:0 0 14px}
+.ss-erp-session h2{color:#fff;font:800 clamp(1.65rem,3.3vw,2.65rem)/1.19 Manrope,Inter,sans-serif;margin:0 0 17px}
+.ss-erp-session p{color:#d1dce5;font-size:.99rem;line-height:1.75;max-width:580px}
+.ss-erp-session .ss-erp-session-details{color:#e5bd76;font-size:.82rem;margin:18px 0}
+.ss-erp-session .ss-erp-session-cta{display:inline-flex;align-items:center;justify-content:center;padding:12px 18px;min-height:44px;border-radius:7px;background:#e4b976;color:#17283c!important;font-size:.87rem;font-weight:800;text-decoration:none}
+.ss-erp-session .ss-erp-session-cta:focus-visible{outline:3px solid #fff;outline-offset:4px}
+.ss-erp-session .ss-erp-session-video-wrap{background:#15283d;border:1px solid #6b5948;padding:9px;border-radius:17px;box-shadow:0 20px 50px #0005;max-width:330px;margin:auto}
+.ss-erp-session video{display:block;width:100%;height:auto;aspect-ratio:512/910;object-fit:contain;border-radius:10px;background:#09192a}
+.ss-erp-session figcaption{font-size:.72rem;line-height:1.5;margin:9px 4px 2px;color:#cbd5de;text-align:center}
+@media(max-width:760px){.ss-erp-session .ss-erp-session-inner{grid-template-columns:1fr;gap:24px}.ss-erp-session .ss-erp-session-video-wrap{max-width:285px}.ss-erp-session{padding:36px 18px}}
+@media(prefers-reduced-motion:reduce){.ss-erp-session *{scroll-behavior:auto!important}}
