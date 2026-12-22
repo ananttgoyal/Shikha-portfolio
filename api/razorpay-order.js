@@ -4,6 +4,7 @@
 // Needs Vercel env vars: RAZORPAY_KEY_ID, RAZORPAY_KEY_SECRET.
 const { normalizePhone, parseBody } = require('../lib/lead-utils');
 const { getProduct, listProducts } = require('../lib/payment-products');
+const { EVENT, registrationOpen, verifyBooking } = require('../lib/samvad-booking');
 
 const ORIGINS = new Set(['https://www.shikhasolutions.com', 'https://shikhasolutions.com']);
 const clean = (x, n = 200) => String(x == null ? '' : x).replace(/[\r\n\t]+/g, ' ').trim().slice(0, n);
@@ -21,7 +22,7 @@ module.exports = async function handler(req, res) {
 
   // GET returns the current product list + prices so the page never shows a stale price.
   if (req.method === 'GET') {
-    return res.status(200).json({ ok: true, products: listProducts(), keyConfigured: Boolean(process.env.RAZORPAY_KEY_ID) });
+    return res.status(200).json({ ok: true, products: listProducts(), keyConfigured: Boolean(process.env.RAZORPAY_KEY_ID && process.env.RAZORPAY_KEY_SECRET), samvadOpen:registrationOpen() });
   }
   if (req.method !== 'POST') { res.setHeader('Allow', 'GET, POST'); return res.status(405).json({ ok: false, error: 'Method not allowed' }); }
   if (!originAllowed(req.headers.origin)) return res.status(403).json({ ok: false, error: 'Origin not allowed' });
@@ -47,6 +48,12 @@ module.exports = async function handler(req, res) {
   if (!name || !emailOk(email) || !phone || !business) return res.status(400).json({ ok: false, error: 'Please fill your name, email, 10-digit mobile number and business name.' });
   if (!agreed) return res.status(400).json({ ok: false, error: 'Please accept the Terms and Refund Policy to continue.' });
 
+  let bookingReference=null;
+  if(product.id==='sur-samvad'){
+    if(!registrationOpen())return res.status(409).json({ok:false,error:'Chapter 02 registrations are closed.'});
+    bookingReference=verifyBooking(body.booking,email,phone,keySecret);
+    if(!bookingReference)return res.status(400).json({ok:false,error:'Please submit the Chapter 02 registration form first, then use its payment link with the same email and WhatsApp number.'});
+  }
   const receipt = ('ss_' + product.id + '_' + Date.now().toString(36)).slice(0, 40);
   try {
     const r = await fetch('https://api.razorpay.com/v1/orders', {
@@ -59,7 +66,7 @@ module.exports = async function handler(req, res) {
         amount: product.amount,
         currency: 'INR',
         receipt,
-        notes: { product: product.id, product_name: product.name.slice(0, 250), customer_name: name, business, email, phone }
+        notes: { product: product.id, product_name: product.name.slice(0, 250), customer_name: name, business, email, phone, ...(bookingReference?{event_id:EVENT.id,booking_reference:bookingReference}:{}) }
       })
     });
     const order = await r.json().catch(() => ({}));
@@ -67,6 +74,7 @@ module.exports = async function handler(req, res) {
       console.error('Razorpay order failed', r.status, order && order.error);
       return res.status(502).json({ ok: false, error: 'Could not start the payment. Please try again in a minute.' });
     }
+    if(order.amount!==product.amount||order.currency!=='INR')return res.status(502).json({ok:false,error:'Payment amount could not be verified. Please retry.'});
     return res.status(200).json({
       ok: true,
       keyId,
