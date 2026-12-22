@@ -5,6 +5,7 @@
 // Needs: RAZORPAY_KEY_ID, RAZORPAY_KEY_SECRET; RESEND_API_KEY for emails (optional).
 const crypto = require('crypto');
 const { parseBody } = require('../lib/lead-utils');
+const { EVENT } = require('../lib/samvad-booking');
 
 const FROM = 'Aanant Goyal | Shikha Solutions <hello@shikhasolutions.com>';
 const OWNER = 'shikhasolutionsin@gmail.com';
@@ -50,20 +51,23 @@ module.exports = async function handler(req, res) {
     [order, payment] = await Promise.all([rzp('orders/' + orderId, keyId, keySecret), rzp('payments/' + paymentId, keyId, keySecret)]);
   } catch (e) {
     console.error('Razorpay lookup failed', e);
-    // Signature is valid, so the payment is genuine; tell the customer it went through.
+    // Signature is valid but captured status could not be checked. Never confirm the seat yet.
     return res.status(200).json({ ok: true, paymentId, pending: true });
   }
+  const n = order.notes || {};
+  const chapter02=n.product==='sur-samvad'&&n.event_id===EVENT.id;
+  if(chapter02&&(payment.amount!==EVENT.amount||order.currency!=='INR'||payment.currency!=='INR'))return res.status(400).json({ok:false,error:'Event payment amount could not be verified.'});
   if (payment.order_id !== orderId || payment.amount !== order.amount || !['captured', 'authorized'].includes(payment.status)) {
-    return res.status(400).json({ ok: false, error: 'Payment is not complete yet. If money was debited, it will be auto-refunded by your bank, or contact us.' });
+    return res.status(400).json({ ok: false, error: 'Payment is not complete yet. If money was debited, please contact us before retrying.' });
   }
 
-  const n = order.notes || {};
+  if(chapter02&&payment.status==='authorized')return res.status(200).json({ok:true,pending:true,paymentId});
   const amount = rupees(payment.amount);
   if (process.env.RESEND_API_KEY) {
-    const rows = [['Paid for', n.product_name], ['Amount', amount], ['Payment ID', paymentId], ['Order ID', orderId], ['Name', n.customer_name], ['Business', n.business], ['Email', n.email], ['Phone', n.phone], ['Method', payment.method], ['Status', payment.status]];
+    const rows = [['Paid for', n.product_name], ['Amount', amount], ['Booking reference', n.booking_reference], ['Payment ID', paymentId], ['Order ID', orderId], ['Name', n.customer_name], ['Business', n.business], ['Email', n.email], ['Phone', n.phone], ['Method', payment.method], ['Status', payment.status]];
     const table = rows.map(([k, v]) => '<tr><td style="padding:8px;border-bottom:1px solid #eee;color:#687083;width:150px">' + esc(k) + '</td><td style="padding:8px;border-bottom:1px solid #eee">' + esc(v || '—') + '</td></tr>').join('');
-    const nextStep = n.product === 'sur-samvad'
-      ? 'Your seat at Sur &amp; Samvad (Sunday, 6 December 2026, 5:00–8:00 PM, Jaipur) is confirmed. Venue: Bagichi, Jaipur. We will WhatsApp the event joining details. Directions: https://maps.app.goo.gl/4WY8Abrdov7fmYKa8?g_st=ic'
+    const nextStep = chapter02 ? 'Your Chapter 02 seat is confirmed for Sunday, 3 January 2027, 6:00–10:00 PM IST in Jaipur. The exact venue and joining details will be shared privately by WhatsApp after confirmation. Booking reference: '+esc(n.booking_reference||'—')+'.' : n.product === 'sur-samvad'
+      ? 'Your payment for the previous Sur &amp; Samvad event has been received. Please contact Shikha Solutions for assistance.'
       : 'We will WhatsApp you within one working day to fix your Day 0 call, where we agree the metric and baseline for your Sprint.';
     const jobs = [
       send(process.env.RESEND_API_KEY, {
@@ -82,5 +86,5 @@ module.exports = async function handler(req, res) {
     const results = await Promise.allSettled(jobs);
     results.forEach(r => { if (r.status === 'rejected') console.error('Payment email failed', r.reason); });
   }
-  return res.status(200).json({ ok: true, paymentId, product: n.product || null, amount: payment.amount });
+  return res.status(200).json({ ok: true, paymentId, product: n.product || null, amount: payment.amount, bookingReference:n.booking_reference||null });
 };
