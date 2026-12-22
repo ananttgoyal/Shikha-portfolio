@@ -92,10 +92,11 @@ label.f{display:block;font-weight:600;font-size:.9rem;margin:14px 0 6px;color:va
 <script>
 (function(){
   var form=document.getElementById('payForm'),btn=document.getElementById('payBtn'),msg=document.getElementById('msg'),box=document.getElementById('products');
-  var products=[],params=new URLSearchParams(location.search),wanted=params.get('item');
+  var products=[],params=new URLSearchParams(location.search),wanted=params.get('item'),booking=params.get('booking')||'';
+  if(wanted==='sur-samvad'&&!/^SS02-[A-F0-9]{12}\.[a-f0-9]{64}$/.test(booking)){location.replace('/sur-samvad.html#register');return;}
   if(wanted==='sur-samvad'){
     var intro=document.querySelector('.pay-sub');
-    if(intro)intro.textContent='Step 2 of 2 · Pay ₹1,499 securely to book your seat for Sur & Samvad.';
+    if(intro)intro.textContent='Step 2 of 2 · Chapter 02 · 3 January 2027 · 6–10 PM IST · Jaipur · Pay ₹1,999 securely to confirm your seat. Use the same email and WhatsApp number as your application.';
     try {
       var saved=JSON.parse(sessionStorage.getItem('ss-sur-samvad-booking')||'null');
       if(saved){
@@ -119,7 +120,7 @@ label.f{display:block;font-weight:600;font-size:.9rem;margin:14px 0 6px;color:va
     summary();
   }
   box.addEventListener('change',summary);
-  fetch('/api/razorpay-order').then(function(r){return r.json()}).then(function(d){products=d.products||[];render();if(!d.keyConfigured)say('Online payments are being switched on. Meanwhile, WhatsApp +91 77588 59995 to pay.')}).catch(function(){box.innerHTML='<p class="msg err">Could not load prices. Please refresh.</p>'});
+  fetch('/api/razorpay-order').then(function(r){return r.json()}).then(function(d){products=d.products||[];render();if(!d.keyConfigured){btn.disabled=true;say('Online payment is temporarily unavailable. WhatsApp +91 77588 59995 for help.')}else if(wanted==='sur-samvad'&&d.samvadOpen===false){btn.disabled=true;say('Chapter 02 registrations are closed.')}}).catch(function(){box.innerHTML='<p class="msg err">Could not load prices. Please refresh.</p>'});
 
   form.addEventListener('submit',function(e){
     e.preventDefault();say('');
@@ -127,7 +128,7 @@ label.f{display:block;font-weight:600;font-size:.9rem;margin:14px 0 6px;color:va
     if(!form.checkValidity()||!document.getElementById('agree').checked)return say('Please fill all fields and accept the Terms and Refund Policy.');
     if(!window.Razorpay)return say('The payment window is still loading. Please try again in a moment.');
     btn.disabled=true;btn.textContent='Starting secure payment…';
-    var v=function(id){return (form.querySelector('[name='+id+']')||{}).value||''};var data={product:p.id,name:v('name'),email:v('email'),phone:v('phone'),business:v('business'),website:v('website'),agree:true};
+    var v=function(id){return (form.querySelector('[name='+id+']')||{}).value||''};var data={product:p.id,name:v('name'),email:v('email'),phone:v('phone'),business:v('business'),website:v('website'),agree:true,booking:p.id==='sur-samvad'?booking:undefined};
     fetch('/api/razorpay-order',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)}).then(function(r){return r.json()}).then(function(o){
       if(!o.ok)throw Error(o.error||'Could not start the payment.');
       var rzp=new Razorpay({
@@ -138,17 +139,18 @@ label.f{display:block;font-weight:600;font-size:.9rem;margin:14px 0 6px;color:va
           say('Confirming your payment…',true);
           fetch('/api/razorpay-verify',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(resp)}).then(function(r){return r.json()}).then(function(v){
             if(!v.ok)throw Error(v.error||'Verification failed');
+            if(v.pending){btn.disabled=true;btn.textContent='Payment verification pending';say('Razorpay has returned a payment response. Do not pay again. Please WhatsApp +91 77588 59995 with payment ID '+resp.razorpay_payment_id+' so we can confirm it.');return;}
             document.getElementById('payMain').style.display='none';
             var d=document.getElementById('done');d.style.display='block';
-            document.getElementById('doneText').textContent=o.product.id==='sur-samvad'?'Your Sur & Samvad payment is confirmed. Venue: Bagichi, Jaipur. We will WhatsApp the joining details.':'We will WhatsApp you within one working day to schedule your Day 0 call.';
-            document.getElementById('doneId').textContent='Payment ID: '+resp.razorpay_payment_id;
+            document.getElementById('doneText').textContent=o.product.id==='sur-samvad'?'Your Chapter 02 seat is confirmed! Sunday, 3 January 2027 · 6–10 PM IST · Jaipur. We will WhatsApp your exact venue and joining details privately.':'We will WhatsApp you within one working day to schedule your Day 0 call.';
+            document.getElementById('doneId').textContent='Payment ID: '+resp.razorpay_payment_id+(v.bookingReference?' · Booking reference: '+v.bookingReference:'');
             try{window.gtag&&gtag('event','purchase',{transaction_id:resp.razorpay_payment_id,value:o.amount/100,currency:'INR',items:[{item_id:o.product.id,item_name:o.product.name}]});window.fbq&&fbq('track','Purchase',{value:o.amount/100,currency:'INR'})}catch(_){}
             window.scrollTo(0,0);
-          }).catch(function(err){btn.disabled=false;summary();say('We received a response from Razorpay but could not confirm it here. Please WhatsApp +91 77588 59995 with payment ID '+resp.razorpay_payment_id+'. ('+err.message+')')});
+          }).catch(function(err){btn.disabled=true;btn.textContent='Payment verification required';say('Do not pay again. We received a response from Razorpay but could not confirm it here. Please WhatsApp +91 77588 59995 with payment ID '+resp.razorpay_payment_id+'. ('+err.message+')')});
         },
-        modal:{ondismiss:function(){btn.disabled=false;summary();say('Payment window closed. No money was taken. You can try again.')}}
+        modal:{ondismiss:function(){btn.disabled=false;summary();say('Payment window closed. If you were debited, please contact us before retrying.')}}
       });
-      rzp.on('payment.failed',function(r){btn.disabled=false;summary();say('Payment failed: '+((r.error&&r.error.description)||'please try another method')+'. If money was debited, it is auto-refunded by your bank.')});
+      rzp.on('payment.failed',function(r){btn.disabled=false;summary();say('Payment failed: '+((r.error&&r.error.description)||'please try another method')+'. If money was debited, contact us before retrying.')});
       rzp.open();
     }).catch(function(err){btn.disabled=false;summary();say(err.message)});
   });
