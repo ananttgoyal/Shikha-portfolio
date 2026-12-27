@@ -1,0 +1,16 @@
+/* Homepage client-first flow refinements — December 2026 */
+.home-page .ss-testimonial-preview-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:stretch}
+.home-page .ss-testimonial-preview-grid .testimonial-card{display:flex;flex-direction:column;min-width:0;max-width:none!important;width:auto!important;flex:none!important;scroll-snap-align:none!important;margin:0!important;min-height:0!important;padding:20px!important}
+.home-page .ss-testimonial-preview-grid .testimonial-card .testimonial-author{margin-top:auto}
+.home-page .ss-testimonial-preview-grid .testimonial-card blockquote{font-size:.91rem;line-height:1.6}
+.home-page .ss-testimonial-preview-grid .testimonial-card details{margin-top:12px}
+.home-page .ss-trust-preview-more{text-align:center;margin-top:18px}
+.home-page .ss-trust-preview-more a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 17px;border:1px solid #b7a487;border-radius:8px;color:#17324c!important;font-weight:800;text-decoration:none;background:#fbf8f3}
+.home-page .ss-trust-preview-more a:focus-visible{outline:3px solid #be9255;outline-offset:3px}
+.home-page .hero-actions .btn-primary{background:#d7ad65;color:#10243a;border-color:#d7ad65}
+.home-page .hero-actions .whatsapp-cta-btn.btn-outline{background:transparent!important;border:1px solid #c6d1dc!important;color:#f6f7f9!important}
+.home-page .hero-actions .whatsapp-cta-btn.btn-outline .whatsapp-cta-icon{color:currentColor}
+.home-page .founder-section{scroll-margin-top:84px}
+.home-page .ss-trust-preview,.home-page #what-we-do{scroll-margin-top:84px}
+@media(max-width:1020px){.home-page .ss-testimonial-preview-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.home-page .ss-testimonial-preview-grid .testimonial-card:nth-child(3){grid-column:1/-1;max-width:600px!important}}
+@media(max-width:620px){.home-page .ss-testimonial-preview-grid{grid-template-columns:1fr}.home-page .ss-testimonial-preview-grid .testimonial-card:nth-child(3){grid-column:auto}.home-page .ss-testimonial-preview-grid .testimonial-card{padding:17px!important}.home-page .hero-actions{align-items:stretch}.home-page .hero-actions a{min-height:45px}}
