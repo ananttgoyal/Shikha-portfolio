@@ -49,8 +49,9 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add images/social-share-*-20261227.png images/share-home-1200x630.png images/share-sprint-1200x630.png
+          git add images/social-share-*-20261227.png images/share-*-1200x630.png
           if ! git diff --cached --quiet; then
             git commit -m "Render new wordmark OG preview PNGs without old star"
+            git pull --rebase origin main
             git push
           fi
