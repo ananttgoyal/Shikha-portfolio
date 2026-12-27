@@ -24,8 +24,15 @@ const work=[...nav.querySelectorAll('details.site-dropdown')].find(el=>/Work Wit
     ['/videos.html','Videos & Masterclasses'],
     ['/sur-samvad.html','Sur & Samvad · Founders Table']
   ];
+  // Reuse existing anchors: mobile close and keyboard handlers were attached above.
+  const existing=[...links.querySelectorAll('a[href]')];
   links.replaceChildren(...preferred.map(([href,label])=>{
-    const a=document.createElement('a');a.href=href;a.textContent=label;return a;
+    const a=existing.find(link=>link.getAttribute('href')===href)||document.createElement('a');
+    a.href=href;a.textContent=label;
+    if(!existing.includes(a)){
+      a.addEventListener('click',()=>{const toggle=menu.closest('.site-nav')?.querySelector('.site-menu-toggle');menu.classList.remove('is-open');if(toggle){toggle.setAttribute('aria-expanded','false');toggle.setAttribute('aria-label','Open menu');}menu.querySelectorAll('details').forEach(group=>group.open=false);});
+    }
+    return a;
   }));
 })();
 
