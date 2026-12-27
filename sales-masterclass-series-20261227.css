@@ -1,0 +1,24 @@
+/* Sales Masterclass series — Episode 01 to 03. Works with existing navy/gold Shikha visual language. */
+.videos-page .ss-masterclass-series{scroll-margin-top:100px}
+.ss-masterclass-series .ss-kahani-visual-inner{max-width:1200px}
+.ss-masterclass-jump{display:flex;gap:9px;flex-wrap:wrap;margin:6px 0 22px}
+.ss-masterclass-jump a{border:1px solid #b9b3a9;border-radius:100px;padding:8px 15px;text-decoration:none;color:#263c51;font-size:.83rem;font-weight:700;background:#fffdf9}
+.ss-masterclass-jump a:hover{background:#f1e3c9}
+.ss-masterclass-jump a:focus-visible,.ss-masterclass-actions a:focus-visible,.ss-masterclass-next a:focus-visible{outline:3px solid #bf9552;outline-offset:3px}
+.ss-masterclass-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;align-items:stretch}
+.ss-masterclass-card{border:1px solid #dfd4c3;border-radius:14px;background:#fff;overflow:hidden;box-shadow:0 7px 24px rgba(12,34,54,.08);min-width:0;display:flex;flex-direction:column}
+.ss-masterclass-card iframe{width:100%;height:auto;aspect-ratio:16/9;border:0;display:block;background:#0b1d32}
+.ss-masterclass-copy{padding:18px;display:flex;flex-direction:column;flex:1}
+.ss-masterclass-label{color:#916a33;font-size:.73rem;text-transform:uppercase;font-weight:800;letter-spacing:.045em}
+.ss-masterclass-copy h3{color:#17334a;margin:7px 0 10px;font-size:1.15rem;line-height:1.35}
+.ss-masterclass-copy p{color:#536475;margin:0 0 16px;font-size:.88rem;line-height:1.6}
+.ss-masterclass-actions{margin-top:auto;display:flex;gap:10px;flex-wrap:wrap}
+.ss-masterclass-actions a{font-size:.81rem;font-weight:800;text-decoration:none;color:#173b5e}
+.ss-masterclass-actions a:first-child{background:#183852;color:#fff;padding:9px 12px;border-radius:7px}
+.ss-masterclass-actions a:last-child{padding:9px 0}
+.ss-masterclass-next{margin-top:20px;padding:17px 21px;border:1px solid #dfd1bd;background:#fff9ed;border-radius:10px;display:flex;gap:13px;align-items:center;flex-wrap:wrap}
+.ss-masterclass-next p{flex:1 1 400px;margin:0;font-size:.88rem;color:#43556a;line-height:1.6}
+.ss-masterclass-next a{font-size:.81rem;font-weight:800;color:#193951;text-decoration:underline}
+.ss-masterclass-card{scroll-margin-top:100px}
+@media(max-width:940px){.ss-masterclass-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:630px){.ss-masterclass-grid{grid-template-columns:1fr}.ss-masterclass-copy{padding:15px}.ss-masterclass-jump a{flex:1 1 auto;text-align:center}.ss-masterclass-next{display:block}.ss-masterclass-next a{display:inline-block;margin:12px 12px 0 0}}
