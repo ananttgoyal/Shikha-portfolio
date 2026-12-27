@@ -1,0 +1,29 @@
+/* Phase 1: practical growth funnel — Dec 2026 */
+.ss-phase1-hero-note{max-width:660px;color:#dbe0e5;font-size:.92rem;line-height:1.6;margin:12px 0 15px}
+.ss-phase1-hero-note strong{color:#edcb8c}
+.ss-phase1-preview{border:1px solid #ded2bd;background:#fffaf0;border-radius:13px;padding:20px 22px;margin:18px 0 20px;box-shadow:0 8px 25px rgba(7,29,47,.045)}
+.ss-phase1-preview h3{color:#132a41;margin:0 0 9px;font:800 1.05rem Manrope,Inter,sans-serif}
+.ss-phase1-preview p{font-size:.9rem;color:#586475;margin:0 0 12px;line-height:1.55}
+.ss-phase1-preview ul{padding-left:19px;margin:0;line-height:1.75;font-size:.88rem;color:#35485a}
+.ss-phase1-preview li+li{margin-top:4px}
+.ss-phase1-note{font-size:.78rem;color:#5b6370;line-height:1.55}
+.ss-phase1-readout{border:1px solid #d7c5a9;border-radius:16px;background:#fffdf8;padding:clamp(18px,3vw,32px);box-shadow:0 10px 30px rgba(8,27,46,.055);margin:28px 0}
+.ss-phase1-readout .ss-phase1-eyebrow{letter-spacing:.12em;text-transform:uppercase;font-size:.7rem;font-weight:800;color:#946c2e;margin-bottom:8px}
+.ss-phase1-readout h3{margin:0 0 10px;color:#172d46;font-size:clamp(1.3rem,2vw,1.65rem)}
+.ss-phase1-readout .ss-phase1-disclaimer{font-size:.74rem;color:#647083;margin-top:12px}
+.ss-phase1-readout-table{width:100%;border-collapse:collapse;font-size:.88rem}
+.ss-phase1-readout-table th{text-align:left;width:31%;vertical-align:top;color:#203b57;background:#f6f0e6}
+.ss-phase1-readout-table th,.ss-phase1-readout-table td{padding:13px 12px;border-bottom:1px solid #e1d6c8;line-height:1.55}
+.ss-phase1-readout-table td{color:#38495e}
+.ss-phase1-call-prep{padding:22px;background:#edf2f5;border:1px solid #cbd8e2;border-radius:13px;margin:22px 0}
+.ss-phase1-call-prep h3{color:#172f46;margin:0 0 10px;font-size:1.13rem}
+.ss-phase1-call-prep p,.ss-phase1-call-prep li{color:#44586b;font-size:.9rem;line-height:1.6}
+.ss-phase1-call-prep ul{padding-left:19px;margin:12px 0}
+.ss-phase1-call-prep a{display:inline-block;margin-top:10px;background:#18344e;color:white!important;border-radius:7px;padding:12px 17px;font-size:.87rem;font-weight:800;text-decoration:none}
+.ss-phase1-call-prep a:focus-visible{outline:3px solid #c59b51;outline-offset:3px}
+.ss-phase1-capture-extra{margin-top:14px;padding:14px;background:#f5f0e7;border:1px solid #e2d4bc;border-radius:10px}
+.ss-phase1-capture-extra label{font-size:.88rem;font-weight:700;display:block;margin-bottom:8px}
+.ss-phase1-capture-extra select,.ss-phase1-capture-extra textarea{display:block;width:100%;max-width:100%;border:1px solid #b7c5cc;border-radius:7px;background:#fff;padding:10px 12px;font:inherit;color:#172c40}
+.ss-phase1-capture-extra textarea{min-height:80px;resize:vertical}
+.ss-phase1-capture-extra small{display:block;color:#647083;font-size:.76rem;margin-top:7px}
+@media(max-width:650px){.ss-phase1-readout-table th,.ss-phase1-readout-table td{padding:11px 9px;font-size:.81rem}.ss-phase1-readout-table th{width:35%}}
