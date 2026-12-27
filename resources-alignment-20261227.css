@@ -1,0 +1,17 @@
+/* Focused resource discovery — 27 December 2026 */
+.home-page #videos .ss-resource-three{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:18px!important;align-items:stretch}
+.home-page #videos .ss-resource-three .ss-resource-card{min-width:0!important;width:auto!important;max-width:none!important;flex:none!important}
+.home-page #videos .ss-resource-three .ss-resource-image{display:block;aspect-ratio:16/10;overflow:hidden;background:#f6efe2}
+.home-page #videos .ss-resource-three .ss-resource-image img{display:block;width:100%;height:100%;object-fit:contain;padding:9px;box-sizing:border-box}
+.home-page #videos .ss-resource-more{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:10px;margin-top:26px}
+.home-page #videos .ss-resource-more a{white-space:normal}
+.ss-resource-entry-nav{display:flex;gap:10px;flex-wrap:wrap;margin:15px 0 0}
+.ss-resource-entry-nav a{display:inline-flex;align-items:center;justify-content:center;min-height:42px;border:1px solid #b9c6cf;border-radius:8px;padding:9px 14px;text-decoration:none;color:#17324c;font-size:.87rem;font-weight:750;background:#fff}
+.ss-resource-entry-nav a:hover{background:#f6eddd}
+.ss-resource-entry-nav a:focus-visible{outline:3px solid #c3954f;outline-offset:3px}
+.ss-resource-scope-note{font-size:.87rem;line-height:1.65;color:#4b6072;padding:12px 16px;border-left:3px solid #c1a16b;background:#fbf6ed;margin:20px 0}
+.ss-resource-route{scroll-margin-top:95px}
+.ss-resource-mini-cta{padding:17px 20px;background:#f4ebdc;border:1px solid #dfcfb3;border-radius:12px;margin:24px 0;line-height:1.6}
+.ss-resource-mini-cta a{font-weight:800;text-decoration:underline;color:#193750}
+@media(max-width:880px){.home-page #videos .ss-resource-three{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+@media(max-width:620px){.home-page #videos .ss-resource-three{grid-template-columns:1fr!important}.ss-resource-entry-nav{display:grid;grid-template-columns:1fr 1fr;gap:8px}.ss-resource-entry-nav a{font-size:.79rem;padding:9px 7px}}
