@@ -25,6 +25,11 @@ jobs:
               "home": "social-share-home-20261227",
               "sprint": "social-share-sprint-20261227",
               "alds": "social-share-alds-20261227",
+              "partnership": "social-share-partnership-20261227",
+              "videos": "social-share-videos-20261227",
+              "lead-generation": "social-share-lead-generation-20261227",
+              "social-media": "social-share-social-media-20261227",
+              "capacity": "social-share-capacity-20261227",
           }
           for typ, stem in files.items():
               src = Path("images") / (stem + ".svg")
@@ -34,7 +39,7 @@ jobs:
                   assert img.size == (1200,630), (out,img.size)
               print("Rendered",out)
           # Clean cached legacy paths too, even on pages not yet migrated.
-          for typ in ("home", "sprint"):
+          for typ in ("home", "sprint", "partnership", "videos", "lead-generation", "social-media", "capacity"):
               modern=Path("images") / ("social-share-"+typ+"-20261227.png")
               legacy=Path("images") / ("share-"+typ+"-1200x630.png")
               legacy.write_bytes(modern.read_bytes())
